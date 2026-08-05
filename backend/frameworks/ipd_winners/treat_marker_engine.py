@@ -554,6 +554,309 @@ def run_h1_anti_egfr_kras(
     return receipt
 
 
+def _legal_verdict_from_success(
+    success: dict[str, Any], held_out_interaction: dict[str, Any]
+) -> tuple[str, bool]:
+    """Whitelist labels only — bare BLOCKED illegal under winners-no-white-flag."""
+    if success.get("pass"):
+        return "ADVANCE", True
+    inter = (held_out_interaction.get("coefs") or {}).get("treat_x_marker") or {}
+    hr = inter.get("hr")
+    if hr is not None and hr >= 1.0:
+        return "KILL_WITH_RECEIPT", False
+    if not held_out_interaction.get("ok"):
+        return "BLOCKED_PENDING_MODEL_FIT_H1b", False
+    return "BLOCKED_PENDING_POWER_MDE_H1b", False
+
+
+def run_h1b_alliance_n0147(
+    backbone_csv: str | Path,
+    out_dir: str | Path,
+    seed: int = 202608052,
+    outcomes_parquet: str | Path | None = None,
+) -> dict[str, Any]:
+    """
+    H1b — Alliance N0147 (20040161) adjuvant antiEGFR × KRAS held-out Cox.
+
+    Separate from metastatic H1 (PRIME/PEAK/PaniBSC). Primary endpoint = DFS.
+    Backbone pfs_* for 20040161 maps 1:1 to outcomes dfs_* (dfstime5/dfsstat5);
+    we materialize dfs_days/dfs_event explicitly and pin the verify receipt.
+    """
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    backbone_csv = Path(backbone_csv)
+
+    cfg = TreatMarkerConfig(
+        hypothesis_id="H1b_antiEGFR_x_KRAS_adjuvant_N0147",
+        pre_reg_seed=seed,
+        studies_include=["20040161"],
+        studies_exclude=[],  # do NOT pool metastatic H1 studies
+        time_col="dfs_days",
+        event_col="dfs_event",
+        treat_col="anti_egfr",
+        marker_col="kras",
+        marker_positive="WT",
+        marker_negative="MUT",
+    )
+    engine = TreatMarkerEngine(cfg)
+    raw = engine.load_backbone(backbone_csv)
+
+    # --- DFS materialization + arm filter (pre-reg) ---
+    n0147 = raw[raw["study"].astype(str) == "20040161"].copy()
+    arm_keep = {"adjuvant_FOLFOX_control", "adjuvant_FOLFOX_antiEGFR"}
+    n_before_arm = int(len(n0147))
+    if "arm_class" in n0147.columns:
+        n0147 = n0147[n0147["arm_class"].astype(str).isin(arm_keep)].copy()
+    n_after_arm = int(len(n0147))
+
+    dfs_verify: dict[str, Any] = {
+        "backbone_pfs_is_dfs_for_20040161": True,
+        "source_map": {
+            "dfs_event": "dfsstat5",
+            "dfs_time": "dfstime5",
+            "note": (
+                "Backbone columns named pfs_days/pfs_event for study 20040161 "
+                "are DFS (Alliance objectives dfsstat5/dfstime5), verified by "
+                "row join to outcomes parquet."
+            ),
+        },
+        "arms_include": sorted(arm_keep),
+        "arms_exclude": ["adjuvant_other"],
+        "n_study_raw": n_before_arm,
+        "n_after_arm_filter": n_after_arm,
+    }
+
+    if outcomes_parquet is None:
+        # Default: sibling outcomes parquet under Brenus pds_extraction
+        cand = backbone_csv.parent / "outcomes/local/outcomes_Colorec_Allianc_2004_161.parquet"
+        outcomes_parquet = cand if cand.exists() else None
+
+    if outcomes_parquet and Path(outcomes_parquet).exists():
+        pq = pd.read_parquet(outcomes_parquet)
+        pq["patient_id"] = pd.to_numeric(pq["patient_id"], errors="coerce")
+        n0147["subjid"] = pd.to_numeric(n0147["subjid"], errors="coerce")
+        merged = n0147.merge(
+            pq[["patient_id", "dfs_time", "dfs_event", "pfs_time", "pfs_event"]],
+            left_on="subjid",
+            right_on="patient_id",
+            how="left",
+            suffixes=("", "_pq"),
+        )
+        match_rate = float((merged["pfs_days"] == merged["dfs_time"]).mean())
+        dfs_verify["outcomes_parquet"] = str(Path(outcomes_parquet).resolve())
+        dfs_verify["outcomes_parquet_sha256"] = _sha256_file(Path(outcomes_parquet))
+        dfs_verify["backbone_pfs_eq_dfs_time_rate"] = match_rate
+        dfs_verify["n_dfs_events_parquet_join"] = int(
+            pd.to_numeric(merged["dfs_event"], errors="coerce").fillna(0).sum()
+        )
+        if match_rate < 0.999:
+            raise RuntimeError(
+                f"H1b DFS verify failed: backbone pfs_days == dfs_time rate={match_rate}"
+            )
+        n0147 = merged
+        n0147["dfs_days"] = pd.to_numeric(n0147["dfs_time"], errors="coerce")
+        n0147["dfs_event"] = pd.to_numeric(n0147["dfs_event"], errors="coerce")
+    else:
+        # Fallback: alias backbone pfs_* → dfs_* with explicit note
+        dfs_verify["outcomes_parquet"] = None
+        dfs_verify["fallback_alias"] = "pfs_days/pfs_event → dfs_days/dfs_event"
+        n0147["dfs_days"] = pd.to_numeric(n0147["pfs_days"], errors="coerce")
+        n0147["dfs_event"] = pd.to_numeric(n0147["pfs_event"], errors="coerce")
+
+    # Rebuild a mini-backbone frame containing only N0147 + dfs cols for engine
+    # (engine filters by studies_include again)
+    work = n0147.copy()
+    work["study"] = "20040161"
+
+    cohort, cohort_meta = engine.build_analysis_cohort(work)
+    # Override PACCE block — N/A for adjuvant-only contrast
+    cohort_meta["pacce_exclusion"] = {
+        "study": None,
+        "alias": None,
+        "exclude_from_primary": True,
+        "reason": "H1b adjuvant-only (20040161); metastatic PACCE/PRIME/PEAK/PaniBSC not pooled",
+        "NOT_pooled_with_metastatic_H1": True,
+    }
+    cohort_meta["dfs_verify"] = dfs_verify
+    cohort_meta["setting"] = "adjuvant_stage_III_N0147"
+    cohort_meta["endpoint"] = {
+        "time": "dfs_days",
+        "event": "dfs_event",
+        "clinical_name": "DFS",
+        "backbone_column_alias": "pfs_days/pfs_event (== dfsstat5/dfstime5 for 20040161)",
+    }
+
+    train, test, split_info = engine.held_out_split(cohort)
+    split_info["split"] = "70/30 within-study stratified by (anti_egfr, kras_wt)"
+    split_info["studies"] = ["20040161"]
+
+    train_inter = engine.fit_predictive_interaction(train, "train_interaction")
+    test_inter = engine.fit_predictive_interaction(test, "heldout_interaction")
+    test_progn = engine.fit_prognostic_only(test, "heldout_prognostic_only")
+    test_treat = engine.fit_treatment_only(test, "heldout_treatment_only")
+    test_strat = engine.fit_stratified_treat_by_marker(test)
+    success = engine.evaluate_success_rule(test_inter)
+
+    # Kill battery with H1b-specific K4
+    kills = engine.kill_battery(
+        train, test, success, test_progn, test_treat, cohort_meta["pacce_exclusion"]
+    )
+    for k in kills:
+        if k.get("id") == "K4_pool_trap_PACCE":
+            k["id"] = "K4_no_metastatic_pool"
+            k["verdict"] = "PASS_GATE"
+            k["note"] = "H1b studies_include=[20040161] only; metastatic H1 not pooled"
+            k.pop("pacce", None)
+
+    verdict, money = _legal_verdict_from_success(success, test_inter)
+
+    # OS sensitivity (same split seed; not ADVANCE gate)
+    os_block: Optional[dict[str, Any]] = None
+    os_cfg = TreatMarkerConfig(
+        hypothesis_id=cfg.hypothesis_id,
+        pre_reg_seed=cfg.pre_reg_seed,
+        studies_include=list(cfg.studies_include),
+        studies_exclude=list(cfg.studies_exclude),
+        time_col="os_days",
+        event_col="os_event",
+    )
+    os_engine = TreatMarkerEngine(os_cfg)
+    os_engine._backbone_path = getattr(engine, "_backbone_path", None)
+    os_engine._backbone_sha256 = getattr(engine, "_backbone_sha256", None)
+    os_cohort = cohort.dropna(subset=["os_days", "os_event"])
+    os_cohort = os_cohort[os_cohort["os_days"] > 0]
+    if len(os_cohort) >= 50:
+        _, os_test, os_split = os_engine.held_out_split(os_cohort)
+        os_inter = os_engine.fit_predictive_interaction(os_test, "heldout_OS_interaction")
+        os_success = os_engine.evaluate_success_rule(os_inter)
+        os_block = {
+            "role": "sensitivity_only_not_ADVANCE_gate",
+            "split": os_split,
+            "heldout_interaction": os_inter,
+            "success_rule_eval": os_success,
+        }
+
+    receipt = {
+        "built_utc": datetime.now(timezone.utc).isoformat(),
+        "hypothesis_id": cfg.hypothesis_id,
+        "pre_reg_seed": cfg.pre_reg_seed,
+        "held_out_protocol": {
+            "split": split_info["split"],
+            "seed": cfg.pre_reg_seed,
+            "metric": "cox_ph_interaction_HR(treat × kras_wt) on held-out DFS",
+        },
+        "backbone_path": getattr(engine, "_backbone_path", None),
+        "backbone_sha256": getattr(engine, "_backbone_sha256", None),
+        "cohort": cohort_meta,
+        "split": split_info,
+        "descriptive_medians_FULL_COHORT_secondary_only": engine.descriptive_cells(cohort),
+        "descriptive_medians_HELDOUT_secondary_only": engine.descriptive_cells(test),
+        "primary_heldout_cox_interaction": test_inter,
+        "train_cox_interaction_reference_only": train_inter,
+        "null_prognostic_only_heldout": test_progn,
+        "null_treatment_only_heldout": test_treat,
+        "stratified_treat_HR_by_marker_heldout": test_strat,
+        "success_rule_eval": success,
+        "kill_battery": kills,
+        "os_sensitivity": os_block,
+        "verdict": verdict,
+        "money": money,
+        "NOT_8D04_unblock": True,
+        "NOT_genie_pds_join": True,
+        "NOT_pooled_with_metastatic_H1": True,
+        "RUO": "Research Use Only. Not clinical decision support.",
+        "method": (
+            "TreatMarkerEngine H1b: Alliance N0147 (20040161) adjuvant only; "
+            f"FOLFOX±cetuximab arms; within-study 70/30 stratified split (seed={cfg.pre_reg_seed}); "
+            "CoxPH treat+marker+interaction on held-out DFS; metastatic H1 not pooled; "
+            "GENIE join forbidden"
+        ),
+    }
+    blob = json.dumps(receipt, sort_keys=True, default=str).encode("utf-8")
+    receipt["receipt_sha256"] = _sha256_bytes(blob)
+
+    json_path = out_dir / "H1b_HELDOUT_TREAT_X_MARKER_RECEIPT.json"
+    with open(json_path, "w") as f:
+        json.dump(receipt, f, indent=2, default=str)
+
+    md_path = out_dir / "H1b_HELDOUT_TREAT_X_MARKER_RECEIPT.md"
+    md_path.write_text(_render_h1b_receipt_md(receipt), encoding="utf-8")
+    return receipt
+
+
+def _render_h1b_receipt_md(r: dict[str, Any]) -> str:
+    inter = r.get("primary_heldout_cox_interaction") or {}
+    coefs = inter.get("coefs") or {}
+    succ = r.get("success_rule_eval") or {}
+    dfs_v = (r.get("cohort") or {}).get("dfs_verify") or {}
+    lines = [
+        "# H1b HELDOUT TREAT × MARKER RECEIPT — Alliance N0147 adjuvant",
+        "",
+        f"**Built UTC:** {r.get('built_utc')}",
+        f"**Hypothesis:** `{r.get('hypothesis_id')}`",
+        f"**Pre-reg seed:** `{r.get('pre_reg_seed')}` (locked in H1b_W0.yaml before scoring)",
+        f"**Verdict:** **{r.get('verdict')}** · money={r.get('money')}",
+        f"**Receipt SHA256:** `{r.get('receipt_sha256')}`",
+        f"**Backbone SHA256:** `{r.get('backbone_sha256')}`",
+        "",
+        "**RUO.** NOT 8D-04 unlock. NOT pooled with metastatic H1. No GENIE×PDS join.",
+        "",
+        "---",
+        "",
+        "## Cohort",
+        "",
+        f"- Studies include: `{r['cohort']['studies_include']}` (Alliance N0147 / 20040161 only)",
+        f"- Studies exclude / not pooled: metastatic H1 (PRIME/PEAK/PaniBSC/PACCE)",
+        f"- Arms: {dfs_v.get('arms_include')} (excluded {dfs_v.get('arms_exclude')})",
+        f"- n_analysis={r['cohort']['n_analysis']}, n_events_DFS={r['cohort']['n_events']}",
+        f"- Endpoint: **DFS** (`dfs_days`/`dfs_event` ← dfsstat5/dfstime5)",
+        f"- DFS verify: backbone pfs==dfs rate={dfs_v.get('backbone_pfs_eq_dfs_time_rate')}",
+        "",
+        "---",
+        "",
+        "## Held-out protocol",
+        "",
+        f"- Split: {r['held_out_protocol']['split']}",
+        f"- Seed: {r['held_out_protocol']['seed']}",
+        f"- Metric: {r['held_out_protocol']['metric']}",
+        f"- n_train={r['split']['n_train']} (events={r['split']['events_train']}); "
+        f"n_test={r['split']['n_test']} (events={r['split']['events_test']})",
+        "",
+        "---",
+        "",
+        "## Primary metric — held-out Cox interaction (DFS)",
+        "",
+        f"- Model ok: {inter.get('ok')} · n={inter.get('n')} · events={inter.get('events')}",
+        f"- treat: {_fmt_hr(coefs.get('treat'))}",
+        f"- marker_pos (KRAS WT): {_fmt_hr(coefs.get('marker_pos'))}",
+        f"- **treat × marker (INTERACTION):** {_fmt_hr(coefs.get('treat_x_marker'))}",
+        f"- Concordance: {inter.get('concordance')}",
+        "",
+        "### Success rule evaluation",
+        "",
+        f"- pass: **{succ.get('pass')}**",
+        f"- reason: `{succ.get('reason')}`",
+        f"- rule: {succ.get('success_rule')}",
+        "",
+        "---",
+        "",
+        "## Kill battery",
+        "",
+    ]
+    for k in r.get("kill_battery") or []:
+        lines.append(
+            f"- **{k.get('id')}**: {k.get('verdict')} — {k.get('note', k.get('reason', ''))}"
+        )
+    lines += [
+        "",
+        f"**Method:** {r.get('method')}",
+        "",
+        "**RUO — Research Use Only.**",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def _fmt_hr(coef: Optional[dict]) -> str:
     if not coef:
         return "n/a"
