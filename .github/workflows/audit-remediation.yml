@@ -1,0 +1,54 @@
+name: audit-remediation
+
+# AUDIT_2026-08_HEX section 8 acceptance gate.
+#
+# These checks block merge. Test 4 of the spec is the reason this job exists in
+# CI rather than as a local convention: a test that pins a withdrawn value must
+# be deleted, not updated, and the only way to enforce that is to fail the
+# build when a withdrawn label reappears anywhere in the tree.
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi httpx pytest pyyaml lifelines pandas numpy scipy
+
+      - name: Acceptance tests 1-7
+        working-directory: backend
+        run: python -m pytest routers/test_audit_remediation.py -q --no-header
+
+      - name: Withdrawn-label grep (S-1)
+        run: python scripts/ci/check_retired_labels.py
+
+      - name: GENIE builders run against a fixture and fail loud on drift (S-3)
+        run: python scripts/ci/check_genie_builders.py
+
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install and typecheck the refusal-to-render panel
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          node node_modules/typescript/lib/tsc.js -p tsconfig.json --noEmit

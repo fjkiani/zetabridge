@@ -1,26 +1,53 @@
 #!/usr/bin/env python3
 """
-Build CRC TMB/MSI matrix from native GENIE 20.0-public (R20).
+Build the CRC **TMB** matrix from native GENIE 20.0-public (R20).
 
 Fail loud if CRC case list ∩ clinical_sample ∩ TMB join breaks.
 Does NOT soft-unblock 8D-04.
 Does NOT label tissue panel TMB as Guardant pTMB.
 MSI: not present in R20-public clinical tables — recorded as missing.
+
+AUDIT_2026-08_HEX remediations applied here
+-------------------------------------------
+S-1  The artifact used to be written as ``crc_tmb_msi_matrix.{csv,parquet}`` while this
+     same builder set ``MSI_STATUS = pd.NA`` and ``MSI_AVAILABLE = False`` on every row.
+     The filename advertised a variable the file has never contained, and a filename is
+     the only part of an artifact that survives being copied into a slide. It is now
+     ``crc_tmb_matrix.{csv,parquet}``; a one-line tombstone is written at the old path so
+     a stale reader gets a loud KeyError instead of a FileNotFoundError it might "fix" by
+     regenerating something; ``MSI_ABSENT.md`` records the two-corpus null.
+     The MSI_* columns stay in the file — an in-band declared null is the honest form.
+S-3  ``BASE`` was hardcoded to one laptop, which meant the five FAIL-LOUD gates below
+     could not execute anywhere else, including CI. It now reads ``GENIE_DATA_DIR`` and
+     falls back to a repo-relative default.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
-BASE = Path("/Users/fahadkiani/Desktop/development/zetabridge/backend/data/features/genie_crc")
+# S-3: env override -> repo-relative default. No absolute developer paths.
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+BASE = Path(
+    os.environ.get("GENIE_DATA_DIR", _REPO_ROOT / "backend" / "data" / "features" / "genie_crc")
+)
 RAW = BASE / "raw" / "r20_public"
 RELEASE = "20.0-public"
 PARENT_SYN = "syn76285058"
+
+# S-1: the artifact stem no longer claims MSI.
+ARTIFACT_STEM = "crc_tmb_matrix"
+RETIRED_ARTIFACT_STEM = "crc_tmb_msi_matrix"
+TOMBSTONE_LINE = (
+    "RENAMED__crc_tmb_msi_matrix_IS_NOW_crc_tmb_matrix__"
+    "MSI_WAS_NEVER_POPULATED_IN_THIS_FILE__see_MSI_ABSENT.md"
+)
 
 
 def sha256_file(path: Path) -> str:
@@ -172,11 +199,30 @@ def main() -> None:
     extra = [c for c in mat.columns if c not in cols]
     out_df = mat[cols + extra].copy()
 
-    # Write artifacts
-    csv_path = BASE / "crc_tmb_msi_matrix.csv"
-    pq_path = BASE / "crc_tmb_msi_matrix.parquet"
+    # S-1 inverse guard. The rename below asserts "this file has no MSI in it". If a
+    # future GENIE release ever DOES ship an MSI/MMR column, that assertion silently
+    # becomes false and a file named crc_tmb_matrix would start carrying MSI in a column
+    # nobody is looking for. Stop the build and force the rename to be revisited by a
+    # human rather than letting the name and the contents drift apart a second time.
+    if msi_available:
+        raise SystemExit(
+            "FAIL LOUD: MSI/MMR columns appeared in R20-public clinical tables "
+            f"({msi_cols}). The artifact stem {ARTIFACT_STEM!r} asserts their absence. "
+            "Re-scope the artifact name and MSI_ABSENT.md before rebuilding."
+        )
+
+    # Write artifacts (S-1: stem no longer claims MSI)
+    csv_path = BASE / f"{ARTIFACT_STEM}.csv"
+    pq_path = BASE / f"{ARTIFACT_STEM}.parquet"
     out_df.to_csv(csv_path, index=False)
     out_df.to_parquet(pq_path, index=False)
+
+    # S-1: one-line tombstones at the retired paths. Deliberately a CSV with a single
+    # header column and zero rows: a stale `pd.read_csv(...)["MSI_STATUS"]` raises
+    # KeyError naming the tombstone, which is louder and more informative than a
+    # FileNotFoundError that a caller might "repair" by re-downloading something.
+    for suffix in (".csv", ".parquet"):
+        (BASE / f"{RETIRED_ARTIFACT_STEM}{suffix}").write_text(TOMBSTONE_LINE + "\n")
 
     # QC
     tmb_missing = int(out_df["tmb"].isna().sum())
@@ -206,12 +252,17 @@ def main() -> None:
 
     raw_hashes = {f: sha256_file(RAW / f) for f in required}
     out_hashes = {
-        "crc_tmb_msi_matrix.csv": sha256_file(csv_path),
-        "crc_tmb_msi_matrix.parquet": sha256_file(pq_path),
+        f"{ARTIFACT_STEM}.csv": sha256_file(csv_path),
+        f"{ARTIFACT_STEM}.parquet": sha256_file(pq_path),
     }
 
     qc = {
-        "artifact": "crc_tmb_msi_matrix",
+        "artifact": ARTIFACT_STEM,
+        "retired_artifact_name": RETIRED_ARTIFACT_STEM,
+        "retired_because": (
+            "AUDIT_2026-08_HEX S-1: the filename advertised MSI while this builder set "
+            "MSI_STATUS=pd.NA and MSI_AVAILABLE=False on 100% of rows."
+        ),
         "source": "genie_r20_public_native",
         "release": RELEASE,
         "parent_syn": PARENT_SYN,
@@ -254,7 +305,7 @@ def main() -> None:
             "liver-met burden from this matrix",
         ],
         "quarantine_notes": {
-            "cbioportal_bridge": "crc_tmb_msi_matrix.cbioportal_bridge.QUARANTINE.*",
+            "cbioportal_bridge": f"{RETIRED_ARTIFACT_STEM}.cbioportal_bridge.QUARANTINE.*",
             "poison_enrichment_csv": "patient_selection_enrichment_v1.QUARANTINED.csv (unchanged)",
         },
     }
@@ -272,8 +323,8 @@ def main() -> None:
         "tmb_missing": tmb_missing,
         "msi_available": msi_available,
         "tmb_bin_distribution": tmb_bin_dist,
-        "sha256_csv": out_hashes["crc_tmb_msi_matrix.csv"],
-        "sha256_parquet": out_hashes["crc_tmb_msi_matrix.parquet"],
+        "sha256_csv": out_hashes[f"{ARTIFACT_STEM}.csv"],
+        "sha256_parquet": out_hashes[f"{ARTIFACT_STEM}.parquet"],
         "raw_dir": str(RAW),
         "qc_receipt": str(qc_path),
         "built_utc": qc["built_utc"],
@@ -289,7 +340,7 @@ def main() -> None:
     print(f"csv={csv_path}")
     print(f"parquet={pq_path}")
     print(f"qc={qc_path}")
-    print(f"sha256_csv={out_hashes['crc_tmb_msi_matrix.csv']}")
+    print(f"sha256_csv={out_hashes[ARTIFACT_STEM + '.csv']}")
 
 
 if __name__ == "__main__":

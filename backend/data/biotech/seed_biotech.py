@@ -19,6 +19,7 @@ from datetime import date, timedelta
 import duckdb
 
 from config import cfg
+from services.synthetic_seed_guard import refuse_in_production
 
 log = logging.getLogger("zetabridge.seed_biotech")
 
@@ -54,8 +55,15 @@ STAGES = ["I", "II", "IIA", "IIB", "III", "IIIA", "IIIB", "IIIC", "IV"]
 
 # ── Table Creation + Seeding ──────────────────────────────────────────────
 
+@refuse_in_production("biotech_tcga_demo")
 def seed_biotech_tables(db_path: str | None = None) -> dict:
-    """Create and populate biotech tables in DuckDB. Returns summary."""
+    """Create and populate biotech tables in DuckDB. Returns summary.
+
+    SYNTHETIC. Audit S-4: this fabricates TCGA-shaped rows with `random.*` and
+    writes them to a store the API serves from. `@refuse_in_production` makes
+    calling it under ENV=production a hard failure; removing that decorator
+    makes BOOT a hard failure (services/synthetic_seed_guard.py).
+    """
     path = db_path or getattr(cfg, "DUCKDB_PATH", "data/zetabridge.duckdb")
     import os
     parent = os.path.dirname(os.path.abspath(path))

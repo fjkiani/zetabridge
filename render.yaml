@@ -17,6 +17,16 @@ services:
     healthCheckPath: /health
     plan: free
     envVars:
+      # Audit S-4. Activates services/synthetic_seed_guard.py:
+      #   * boot fails if a registered synthetic seeder ships without its
+      #     @refuse_in_production decorator;
+      #   * the seeded DuckDB demo tables (biotech TCGA-shaped rows,
+      #     reporting.revenue/customers, the fictional catalog entries) are
+      #     never written here;
+      #   * zeta_store.py's no-conflation claim is checked, not just asserted.
+      # There is no variable that disables the guard while ENV=production.
+      - key: ENV
+        value: "production"
       - key: USE_LEGACY_STORE
         value: "1"
       - key: HF_TEXT2SQL_MODEL
@@ -25,10 +35,20 @@ services:
         fromDatabase:
           name: zetabridge-pg
           property: connectionString
-      # CRC IPD clinical backbone — hash-gated upsert on boot from
-      # backend/resources/crc_ipd/crc_ipd_harmonized_v3.csv (committed artifact).
+      # CRC IPD clinical backbone — DISABLED. PDS_BREAK_INTEGRATION_SPEC.md
+      # acceptance test 7: crc_ipd_harmonized_v3.csv is RETIRED. It is still in
+      # the tree at sha256 fac95a3e…0762, and the seeder now raises
+      # RetiredArtifactSeedRefusal on exactly that hash — so leaving this at "1"
+      # is a hard boot failure, by design, not an accident.
+      #
+      # Turning it off is the fix, not a bypass: v3 must not enter the serving
+      # path at all. The PDS strata are re-derived at request time from
+      # backend/resources/pds_break/crc_ipd_features_backbone_v5.csv
+      # (sha256 f86e1e06…f706), which is the only artifact that reproduces the
+      # spec primary stratum (n=176, events=160, median 273.0 d, S(365)=0.292528).
+      # v3 carries neither `treat_arm` nor `ras_extended` and cannot.
       - key: CRC_IPD_SEED_ON_BOOT
-        value: "1"
+        value: "0"
       - key: SNOWFLAKE_ACCOUNT
         sync: false
       - key: SNOWFLAKE_USER

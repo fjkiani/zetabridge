@@ -47,11 +47,11 @@
   ],
   "null_contract": {
     "immunoscore_ic": "If missing, do NOT invent from tissue TMB; leave null or use HalioDx/AtezoTRIBE only",
-    "pTMB_guardant": "If missing, leave null. GENIE R20 tissue_panel_TMB (crc_tmb_msi_matrix) is NOT GuardantOMNI pTMB. Do not enforce \u226528 threshold on tissue TMB. Do not copy tissue TMB into a pTMB column.",
+    "pTMB_guardant": "If missing, leave null. GENIE R20 tissue_panel_TMB (crc_tmb_matrix) is NOT GuardantOMNI pTMB. Do not enforce \u226528 threshold on tissue TMB. Do not copy tissue TMB into a pTMB column.",
     "liver_met_burden": "GENIE public does not provide reliable liver-met burden; use IPD flags (PEAK/PRIME/PACCE)"
   },
   "genie_r20_tissue_tmb": {
-    "matrix": "crc_tmb_msi_matrix.csv",
+    "matrix": "crc_tmb_matrix.csv",
     "release": "20.0-public",
     "columns": [
       "tmb",
@@ -67,5 +67,6 @@
     "patient_selection_enrichment_v1.QUARANTINED.csv": "POISON \u2014 keep quarantined",
     "crc_tmb_msi_matrix.cbioportal_bridge.QUARANTINE.*": "prior bridge \u2014 not primary"
   },
-  "NOT_8D04_unblock": true
+  "NOT_8D04_unblock": true,
+  "audit_2026_08_hex_s1_rename": "AUDIT_2026-08_HEX S-1: renamed from crc_tmb_msi_matrix.* (MSI null in 24109/24109 rows); see datasets/genie_r20/MSI_ABSENT.md"
 }
