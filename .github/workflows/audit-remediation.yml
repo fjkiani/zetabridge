@@ -25,6 +25,20 @@ jobs:
         with:
           python-version: "3.11"
 
+      # Node is needed by the acceptance job itself, not only by typecheck:
+      # test_frontend_refusal_strip_actually_runs executes the client's
+      # normaliseStratum() against a refused payload and proves the withheld
+      # numerics are absent at runtime. Without node it skips, and a silently
+      # skipped acceptance test is indistinguishable from one that passes.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - name: Install node_modules for the runtime refusal check
+        run: pnpm install --frozen-lockfile
+
       # Install the backend's own pinned requirements rather than a hand-listed
       # subset. A hand-listed subset drifts from the application the tests are
       # asserting about, and the first CI run of this workflow proved it: it
@@ -38,7 +52,9 @@ jobs:
 
       - name: Acceptance tests 1-7
         working-directory: backend
-        run: python -m pytest routers/test_audit_remediation.py -q --no-header
+        # -rs reports every skip with its reason. A skip that nobody sees is
+        # a check that nobody runs.
+        run: python -m pytest routers/test_audit_remediation.py -q --no-header -rs
 
       - name: Withdrawn-label grep (S-1)
         run: python scripts/ci/check_retired_labels.py
