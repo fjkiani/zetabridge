@@ -25,10 +25,16 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install backend test dependencies
+      # Install the backend's own pinned requirements rather than a hand-listed
+      # subset. A hand-listed subset drifts from the application the tests are
+      # asserting about, and the first CI run of this workflow proved it: it
+      # omitted python-dotenv, which backend/config.py imports at module scope,
+      # so seven route tests errored on an import rather than on a finding.
+      - name: Install backend requirements
         run: |
           python -m pip install --upgrade pip
-          pip install fastapi httpx pytest pyyaml lifelines pandas numpy scipy
+          pip install -r backend/requirements.txt
+          pip install pytest pyyaml
 
       - name: Acceptance tests 1-7
         working-directory: backend
@@ -48,7 +54,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # This repo's preinstall hook refuses any package manager that is not
+      # pnpm, and ships pnpm-lock.yaml. Honour that rather than working around
+      # it: --frozen-lockfile also makes an unreviewed lockfile change fail CI.
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
       - name: Install and typecheck the refusal-to-render panel
         run: |
-          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          pnpm install --frozen-lockfile
           node node_modules/typescript/lib/tsc.js -p tsconfig.json --noEmit
