@@ -1,10 +1,12 @@
 {
-  "artifact": "crc_tmb_msi_matrix",
+  "artifact": "crc_tmb_matrix",
+  "retired_artifact_name": "crc_tmb_msi_matrix",
+  "retired_because": "AUDIT_2026-08_HEX S-1: the filename advertised MSI while this builder set MSI_STATUS=pd.NA and MSI_AVAILABLE=False on 100% of rows.",
   "source": "genie_r20_public_native",
   "release": "20.0-public",
   "parent_syn": "syn76285058",
   "built_utc": "2026-08-04T23:07:40.609886+00:00",
-  "builder": "scripts/s14/build_genie_r20_crc_tmb_msi_matrix.py",
+  "builder": "scripts/s14/build_genie_r20_crc_tmb_matrix.py",
   "n_crc": 24109,
   "n_rows_matrix": 24109,
   "n_patients": 22782,
@@ -92,8 +94,8 @@
     "assay_information.txt": "5add5972afd92a8c2f7152d70e4667de9f4fef2674201f143008f3ddf83b4fc3"
   },
   "sha256_outputs": {
-    "crc_tmb_msi_matrix.csv": "61fed244a497a7ad0fe5be91f2879a8f04a6eaec0f57938f5082e8ef02fb95b6",
-    "crc_tmb_msi_matrix.parquet": "308f4325a59a102e307a66e9213b59593c869c1d139ef65564d4509256f03121"
+    "crc_tmb_matrix.csv": "61fed244a497a7ad0fe5be91f2879a8f04a6eaec0f57938f5082e8ef02fb95b6",
+    "crc_tmb_matrix.parquet": "308f4325a59a102e307a66e9213b59593c869c1d139ef65564d4509256f03121"
   },
   "do_not_claim": [
     "8D-04 soft-unblock",
@@ -104,5 +106,6 @@
   "quarantine_notes": {
     "cbioportal_bridge": "crc_tmb_msi_matrix.cbioportal_bridge.QUARANTINE.*",
     "poison_enrichment_csv": "patient_selection_enrichment_v1.QUARANTINED.csv (unchanged)"
-  }
+  },
+  "audit_2026_08_hex_s1_rename": "AUDIT_2026-08_HEX S-1: renamed from crc_tmb_msi_matrix.* (MSI null in 24109/24109 rows); see datasets/genie_r20/MSI_ABSENT.md"
 }

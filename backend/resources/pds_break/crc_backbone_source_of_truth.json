@@ -1,0 +1,1015 @@
+{
+  "meta": {
+    "artifact": "crc_backbone_source_of_truth.json",
+    "version": "1.0",
+    "created_utc": "2026-08-02T17:34:30Z",
+    "purpose": "Single machine-ingestable source of truth for the STC-1010 / BreAK CRC-001 backbone-selection evidence wall. Consolidates and supersedes all prior markdown/CSV/JSON result files in this folder. Retained alongside exactly one other artifact: the immutable data matrix crc_ipd_features_backbone_v5.csv (referenced here by sha256; data vs decisions).",
+    "anchor_program": "STC-1010 (haptenated whole-cell vaccine, MSS/pMMR mCRC)",
+    "trial": "BreAK CRC-001",
+    "backbone": "mFOLFOX6 +/- bevacizumab",
+    "one_source_of_truth_policy": "This JSON is the authoritative analysis/decision record. The CSV is the authoritative data. Every other result file in this folder is retired to prevent drift. All retired figures/tables regenerate deterministically from the CSV via the scripts in the reproducibility toolchain.",
+    "retired_files": [
+      "backbone_ipd_consolidated_status.md",
+      "backbone_trial_status_manifest.csv",
+      "crc_ipd_features_20050181_pmab_FOLFIRI_2L.csv",
+      "crc_ipd_features_HORIZON3_D8480C00013.csv",
+      "crc_ipd_features_MOSAIC_128.csv",
+      "crc_ipd_features_N0147_20040161.csv",
+      "crc_ipd_features_PACCE_20040249.csv",
+      "crc_ipd_features_PRIME_20050203.csv",
+      "crc_ipd_features_PaniBSC_20020408.csv",
+      "crc_ipd_features_Sanofi136_EFC5505.csv",
+      "crc_ipd_features_VELOUR_131.csv",
+      "crc_ipd_features_backbone_v4.csv",
+      "deposit_mislabel_finding.md",
+      "forest_20050181_H2H3.png",
+      "forest_selection_axis.png",
+      "forest_selection_axis.svg",
+      "hypothesis_battery.md",
+      "km_20050181_OS_krasWT.png",
+      "km_20050181_PFS_krasWT.png",
+      "km_N0147_DFS_krasWT.png",
+      "km_PACCE_OS_FOLFOX.png",
+      "km_PACCE_PFS_FOLFOX.png",
+      "km_PRIME_OS_rasWT.png",
+      "km_PRIME_PFS_krasWT.png",
+      "km_PRIME_PFS_rasWT.png",
+      "km_PaniBSC_OS_krasWT.png",
+      "km_PaniBSC_PFS_krasWT.png",
+      "mosaic_arm_class_correction.json",
+      "mosaic_arm_class_correction.md",
+      "mosaic_lv5fu2_corrected_slice.csv",
+      "s16_backbone_selection_axis_test.json",
+      "single_arm_deposit_findings.md",
+      "validation_backbone_hr.csv",
+      "validation_backbone_hr_partial.csv",
+      "validation_backbone_report.md",
+      "validation_results.json",
+      "validation_results_partial.json"
+    ],
+    "reproducibility_toolchain": [
+      "harmonize_backbone.py",
+      "validate_backbone_hr.py",
+      "hypothesis_battery.py",
+      "write_backbone_reports.py",
+      "build_consolidated_manifest.py",
+      "build_source_of_truth.py"
+    ]
+  },
+  "data_provenance": {
+    "matrix_file": "crc_ipd_features_backbone_v5.csv",
+    "sha256": "f86e1e06da14365459692706ca81e0e5672071d869045f27173978c20d38f706",
+    "rows": 8917,
+    "cols": 24,
+    "n_trials": 9,
+    "schema": [
+      "subjid",
+      "study",
+      "trial",
+      "treat_arm",
+      "arm_class",
+      "backbone",
+      "bev",
+      "anti_egfr",
+      "kras",
+      "ras_extended",
+      "liver_met",
+      "ecog",
+      "line",
+      "age",
+      "sex",
+      "braf",
+      "pfs_days",
+      "pfs_event",
+      "os_days",
+      "os_event",
+      "rel_dose_intensity",
+      "n_grade3plus_ae",
+      "source_file",
+      "sha256"
+    ],
+    "per_trial": {
+      "20050181_pmab_FOLFIRI_2L": {
+        "n": 946,
+        "study": "20050181",
+        "backbone": {
+          "FOLFIRI": 946
+        },
+        "bev": {
+          "0": 946
+        },
+        "pfs_events": 889,
+        "pfs_denom_nonnull": 946,
+        "pfs_event_rate": 0.9397,
+        "os_events": 836,
+        "os_denom_nonnull": 946,
+        "os_event_rate": 0.8837,
+        "kras_typed": 855,
+        "ras_extended_typed": 0,
+        "rdi_nonnull": 470
+      },
+      "HORIZON3_D8480C00013": {
+        "n": 690,
+        "study": "D8480C00013",
+        "backbone": {
+          "FOLFOX": 690
+        },
+        "bev": {
+          "1": 690
+        },
+        "pfs_events": null,
+        "pfs_denom_nonnull": 0,
+        "pfs_event_rate": null,
+        "os_events": 281,
+        "os_denom_nonnull": 335,
+        "os_event_rate": 0.8388,
+        "kras_typed": 0,
+        "ras_extended_typed": 0,
+        "rdi_nonnull": 0
+      },
+      "MOSAIC_128": {
+        "n": 1122,
+        "study": "MOSAIC_128",
+        "backbone": {
+          "LV5FU2": 1122
+        },
+        "bev": {
+          "0": 1122
+        },
+        "pfs_events": 293,
+        "pfs_denom_nonnull": 1122,
+        "pfs_event_rate": 0.2611,
+        "os_events": 146,
+        "os_denom_nonnull": 1122,
+        "os_event_rate": 0.1301,
+        "kras_typed": 0,
+        "ras_extended_typed": 0,
+        "rdi_nonnull": 0
+      },
+      "N0147_20040161": {
+        "n": 2968,
+        "study": "20040161",
+        "backbone": {
+          "mFOLFOX6": 2686,
+          "other": 282
+        },
+        "bev": {
+          "0": 2968
+        },
+        "pfs_events": 696,
+        "pfs_denom_nonnull": 2968,
+        "pfs_event_rate": 0.2345,
+        "os_events": 357,
+        "os_denom_nonnull": 2968,
+        "os_event_rate": 0.1203,
+        "kras_typed": 2846,
+        "ras_extended_typed": 0,
+        "rdi_nonnull": 0
+      },
+      "PACCE_20040249": {
+        "n": 842,
+        "study": "20040249",
+        "backbone": {
+          "FOLFOX": 672,
+          "FOLFIRI": 170
+        },
+        "bev": {
+          "1": 842
+        },
+        "pfs_events": 620,
+        "pfs_denom_nonnull": 842,
+        "pfs_event_rate": 0.7363,
+        "os_events": 472,
+        "os_denom_nonnull": 842,
+        "os_event_rate": 0.5606,
+        "kras_typed": 696,
+        "ras_extended_typed": 0,
+        "rdi_nonnull": 740
+      },
+      "PRIME_20050203": {
+        "n": 935,
+        "study": "20050203",
+        "backbone": {
+          "FOLFOX": 935
+        },
+        "bev": {
+          "0": 935
+        },
+        "pfs_events": 811,
+        "pfs_denom_nonnull": 935,
+        "pfs_event_rate": 0.8674,
+        "os_events": 690,
+        "os_denom_nonnull": 935,
+        "os_event_rate": 0.738,
+        "kras_typed": 866,
+        "ras_extended_typed": 842,
+        "rdi_nonnull": 0
+      },
+      "PaniBSC_20020408": {
+        "n": 370,
+        "study": "20020408",
+        "backbone": {
+          "BSC": 370
+        },
+        "bev": {
+          "0": 370
+        },
+        "pfs_events": 345,
+        "pfs_denom_nonnull": 370,
+        "pfs_event_rate": 0.9324,
+        "os_events": 335,
+        "os_denom_nonnull": 370,
+        "os_event_rate": 0.9054,
+        "kras_typed": 341,
+        "ras_extended_typed": 277,
+        "rdi_nonnull": 0
+      },
+      "Sanofi136_EFC5505": {
+        "n": 434,
+        "study": "EFC5505",
+        "backbone": {
+          "FOLFOX4": 434
+        },
+        "bev": {
+          "0": 434
+        },
+        "pfs_events": 326,
+        "pfs_denom_nonnull": 434,
+        "pfs_event_rate": 0.7512,
+        "os_events": 206,
+        "os_denom_nonnull": 434,
+        "os_event_rate": 0.4747,
+        "kras_typed": 0,
+        "ras_extended_typed": 0,
+        "rdi_nonnull": 0
+      },
+      "VELOUR_131": {
+        "n": 610,
+        "study": "EFC10262_VELOUR",
+        "backbone": {
+          "FOLFIRI": 610
+        },
+        "bev": {
+          "0": 610
+        },
+        "pfs_events": null,
+        "pfs_denom_nonnull": 0,
+        "pfs_event_rate": null,
+        "os_events": null,
+        "os_denom_nonnull": 0,
+        "os_event_rate": null,
+        "kras_typed": 0,
+        "ras_extended_typed": 0,
+        "rdi_nonnull": 0
+      }
+    },
+    "note": "Provenance recomputed from the immutable matrix at build time. This JSON references the matrix by sha256; it does not duplicate the 8917 patient rows (that would create a second drifting copy). The CSV is data; this JSON is the analysis/decision source of truth."
+  },
+  "validation_summary": {
+    "n_contrasts": 10,
+    "status_column_counts": {
+      "PASS": 6,
+      "DISCREPANT": 4
+    },
+    "full_pass": 6,
+    "discrepant_significance_only": 4,
+    "point_in_published_ci_all": true,
+    "same_direction_all": true,
+    "directional_discrepancies": 0,
+    "tier_definitions": {
+      "PASS (FULL PASS)": "point estimate inside published 95% CI AND same direction AND concordant significance at alpha=0.05 AND median/landmark within tolerance",
+      "DISCREPANT (annotated POINT-CONCORDANT* in the report)": "point estimate inside published CI and same direction, but significance NOT concordant. In every case here the re-derived effect is attenuated toward the null because the de-identified deposit is a SUBSET of the published ITT population (PACCE 672/823 ~82%; PRIME 935/1183). Power/subsetting artifact, NOT a directional contradiction. The machine status stays DISCREPANT (not silently upgraded)."
+    },
+    "clarification_for_audit": "The auditor stated PACCE was labeled 'POINT-CONCORDANT*' in validation_backbone_hr.csv. The CSV status column literally reads DISCREPANT for PACCE PFS, PACCE OS, PRIME KRAS-WT PFS and PRIME ext-RAS OS. POINT-CONCORDANT* is the human-readable tier in the report prose that EXPLAINS the DISCREPANT status. The engine flagged PACCE; it did not pass it."
+  },
+  "validated_hr_contrasts": [
+    {
+      "label": "20050181 Peeters 2L pmab+FOLFIRI vs FOLFIRI (deposit mislabeled PEAK_263)",
+      "endpoint": "PFS",
+      "population": "KRAS exon-2 wild-type",
+      "arm_exp": "Panitumumab + FOLFIRI",
+      "arm_ref": "FOLFIRI alone",
+      "n_exp": 232,
+      "n_ref": 232,
+      "events_exp": 221,
+      "events_ref": 218,
+      "median_exp_mo": 6.93,
+      "median_ref_mo": 4.4,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 0.782,
+      "rederived_ci_lo": 0.648,
+      "rederived_ci_hi": 0.944,
+      "rederived_p": 0.01047,
+      "logrank_p": 0.01053,
+      "ph_test_p": 0.003,
+      "ph_ok": false,
+      "rmst_horizon_mo": 38.5,
+      "rmst_exp_mo": 8.95,
+      "rmst_ref_mo": 7.25,
+      "rmst_diff_mo": 1.69,
+      "published": {
+        "hr": 0.82,
+        "ci_lo": 0.69,
+        "ci_hi": 0.97,
+        "significant": true,
+        "median_exp": 6.7,
+        "median_ref": 4.9,
+        "source": "Peeters Ann Oncol 2014 final (DOI 10.1093/annonc/mdt523); primary JCO 2010 HR 0.73 (0.59-0.90)"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": true,
+        "median_exp_ok": true,
+        "median_ref_ok": true,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "PASS",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_20050181_PFS_krasWT.png",
+      "studyid": "20050181",
+      "source_file": "PEAK_263_a_endpt_FULL.csv",
+      "sha256": "10dfc3d5b71c3d382b9ab0224a0e83369484d3da5799656da26fc20d25df0811"
+    },
+    {
+      "label": "20050181 Peeters 2L pmab+FOLFIRI vs FOLFIRI (deposit mislabeled PEAK_263)",
+      "endpoint": "OS",
+      "population": "KRAS exon-2 wild-type",
+      "arm_exp": "Panitumumab + FOLFIRI",
+      "arm_ref": "FOLFIRI alone",
+      "n_exp": 240,
+      "n_ref": 234,
+      "events_exp": 205,
+      "events_ref": 202,
+      "median_exp_mo": 14.55,
+      "median_ref_mo": 12.68,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 0.894,
+      "rederived_ci_lo": 0.736,
+      "rederived_ci_hi": 1.086,
+      "rederived_p": 0.26032,
+      "logrank_p": 0.26068,
+      "ph_test_p": 0.1884,
+      "ph_ok": true,
+      "rmst_horizon_mo": 43.6,
+      "rmst_exp_mo": 17.37,
+      "rmst_ref_mo": 15.87,
+      "rmst_diff_mo": 1.49,
+      "published": {
+        "hr": 0.92,
+        "ci_lo": 0.78,
+        "ci_hi": 1.1,
+        "significant": false,
+        "median_exp": 14.5,
+        "median_ref": 12.5,
+        "source": "Peeters JCO 2010 / Ann Oncol 2014 OS KRAS-WT n.s. (~0.85-0.92)"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": true,
+        "median_exp_ok": true,
+        "median_ref_ok": true,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "PASS",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_20050181_OS_krasWT.png",
+      "studyid": "20050181",
+      "source_file": "PEAK_263_a_endpt_FULL.csv",
+      "sha256": "10dfc3d5b71c3d382b9ab0224a0e83369484d3da5799656da26fc20d25df0811"
+    },
+    {
+      "label": "N0147 Alberts mFOLFOX6+cetuximab(D) vs mFOLFOX6(A), adjuvant stage III",
+      "endpoint": "DFS",
+      "population": "KRAS wild-type",
+      "arm_exp": "D",
+      "arm_ref": "A",
+      "n_exp": 872,
+      "n_ref": 830,
+      "events_exp": 192,
+      "events_ref": 163,
+      "median_exp_mo": null,
+      "median_ref_mo": null,
+      "landmark_month": 36,
+      "landmark_exp": 0.715,
+      "landmark_ref": 0.746,
+      "rederived_hr": 1.155,
+      "rederived_ci_lo": 0.937,
+      "rederived_ci_hi": 1.423,
+      "rederived_p": 0.17614,
+      "logrank_p": 0.17575,
+      "ph_test_p": 0.0683,
+      "ph_ok": true,
+      "rmst_horizon_mo": 60.0,
+      "rmst_exp_mo": 46.76,
+      "rmst_ref_mo": 48.09,
+      "rmst_diff_mo": -1.33,
+      "published": {
+        "hr": 1.21,
+        "ci_lo": 0.98,
+        "ci_hi": 1.49,
+        "significant": false,
+        "landmark_month": 36,
+        "landmark_exp": 0.715,
+        "landmark_ref": 0.746,
+        "source": "Alberts JAMA 2012 (DOI 10.1001/jama.2012.385): 3-yr DFS 71.5% cet vs 74.6% control, HR 1.21 (0.98-1.49) P=.08"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": true,
+        "median_exp_ok": null,
+        "median_ref_ok": null,
+        "landmark_exp_ok": true,
+        "landmark_ref_ok": true
+      },
+      "status": "PASS",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_N0147_DFS_krasWT.png",
+      "studyid": "20040161",
+      "source_file": "Allianc_2004_161_objectives_FULL.csv",
+      "sha256": "9ee70ebc685c56739dc7bd1ef8468b4ec3d3ca1243c820bc9bd1977e0791ca16"
+    },
+    {
+      "label": "PACCE Hecht pmab+bev+FOLFOX vs bev+FOLFOX (oxaliplatin cohort)",
+      "endpoint": "PFS",
+      "population": "all-comer (oxaliplatin cohort)",
+      "arm_exp": 1,
+      "arm_ref": 0,
+      "n_exp": 336,
+      "n_ref": 336,
+      "events_exp": 258,
+      "events_ref": 244,
+      "median_exp_mo": 10.78,
+      "median_ref_mo": 11.89,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 1.165,
+      "rederived_ci_lo": 0.977,
+      "rederived_ci_hi": 1.39,
+      "rederived_p": 0.0888,
+      "logrank_p": 0.08768,
+      "ph_test_p": 0.1728,
+      "ph_ok": true,
+      "rmst_horizon_mo": 39.2,
+      "rmst_exp_mo": 12.89,
+      "rmst_ref_mo": 14.11,
+      "rmst_diff_mo": -1.22,
+      "published": {
+        "hr": 1.27,
+        "ci_lo": 1.06,
+        "ci_hi": 1.52,
+        "significant": true,
+        "median_exp": 10.0,
+        "median_ref": 11.4,
+        "source": "Hecht JCO 2009 (DOI 10.1200/JCO.2008.19.8135): oxaliplatin-cohort PFS HR 1.27 (1.06-1.52), median 10.0 vs 11.4 mo"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": false,
+        "median_exp_ok": true,
+        "median_ref_ok": true,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "DISCREPANT",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_PACCE_PFS_FOLFOX.png",
+      "studyid": "20040249",
+      "source_file": "crc_ipd_features_backbone_v5.csv",
+      "sha256": "f86e1e06da14365459692706ca81e0e5672071d869045f27173978c20d38f706"
+    },
+    {
+      "label": "PACCE Hecht pmab+bev+FOLFOX vs bev+FOLFOX (oxaliplatin cohort)",
+      "endpoint": "OS",
+      "population": "all-comer (oxaliplatin cohort)",
+      "arm_exp": 1,
+      "arm_ref": 0,
+      "n_exp": 336,
+      "n_ref": 336,
+      "events_exp": 206,
+      "events_ref": 180,
+      "median_exp_mo": 21.45,
+      "median_ref_mo": 24.87,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 1.217,
+      "rederived_ci_lo": 0.997,
+      "rederived_ci_hi": 1.487,
+      "rederived_p": 0.0541,
+      "logrank_p": 0.05371,
+      "ph_test_p": 0.2861,
+      "ph_ok": true,
+      "rmst_horizon_mo": 47.4,
+      "rmst_exp_mo": 24.88,
+      "rmst_ref_mo": 27.57,
+      "rmst_diff_mo": -2.69,
+      "published": {
+        "hr": 1.43,
+        "ci_lo": 1.11,
+        "ci_hi": 1.83,
+        "significant": true,
+        "median_exp": 19.4,
+        "median_ref": 24.5,
+        "source": "Hecht JCO 2009 / BJC review (Nature 6605061): oxaliplatin-cohort OS HR 1.43 (1.11-1.83), median 19.4 vs 24.5 mo"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": false,
+        "median_exp_ok": false,
+        "median_ref_ok": true,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "DISCREPANT",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_PACCE_OS_FOLFOX.png",
+      "studyid": "20040249",
+      "source_file": "crc_ipd_features_backbone_v5.csv",
+      "sha256": "f86e1e06da14365459692706ca81e0e5672071d869045f27173978c20d38f706"
+    },
+    {
+      "label": "PRIME Douillard pmab+FOLFOX vs FOLFOX",
+      "endpoint": "PFS",
+      "population": "KRAS exon-2 wild-type",
+      "arm_exp": 1,
+      "arm_ref": 0,
+      "n_exp": 257,
+      "n_ref": 249,
+      "events_exp": 212,
+      "events_ref": 213,
+      "median_exp_mo": 9.59,
+      "median_ref_mo": 9.2,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 0.833,
+      "rederived_ci_lo": 0.688,
+      "rederived_ci_hi": 1.008,
+      "rederived_p": 0.06014,
+      "logrank_p": 0.05988,
+      "ph_test_p": 0.9355,
+      "ph_ok": true,
+      "rmst_horizon_mo": 41.1,
+      "rmst_exp_mo": 13.91,
+      "rmst_ref_mo": 11.98,
+      "rmst_diff_mo": 1.93,
+      "published": {
+        "hr": 0.8,
+        "ci_lo": 0.67,
+        "ci_hi": 0.95,
+        "significant": true,
+        "median_exp": 10.0,
+        "median_ref": 8.6,
+        "source": "Douillard JCO 2010 (DOI 10.1200/jco.2009.27.4860): KRAS-WT PFS HR 0.80 (0.67-0.95), median 10.0 vs 8.6 mo"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": false,
+        "median_exp_ok": true,
+        "median_ref_ok": true,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "DISCREPANT",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_PRIME_PFS_krasWT.png",
+      "studyid": "20050203",
+      "source_file": "crc_ipd_features_backbone_v5.csv",
+      "sha256": "f86e1e06da14365459692706ca81e0e5672071d869045f27173978c20d38f706"
+    },
+    {
+      "label": "PRIME Douillard pmab+FOLFOX vs FOLFOX",
+      "endpoint": "PFS",
+      "population": "extended RAS wild-type (KRAS+NRAS exons 2/3/4 all WT)",
+      "arm_exp": 1,
+      "arm_ref": 0,
+      "n_exp": 206,
+      "n_ref": 191,
+      "events_exp": 168,
+      "events_ref": 167,
+      "median_exp_mo": 10.81,
+      "median_ref_mo": 9.2,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 0.731,
+      "rederived_ci_lo": 0.589,
+      "rederived_ci_hi": 0.907,
+      "rederived_p": 0.00439,
+      "logrank_p": 0.00425,
+      "ph_test_p": 0.8592,
+      "ph_ok": true,
+      "rmst_horizon_mo": 41.1,
+      "rmst_exp_mo": 14.9,
+      "rmst_ref_mo": 11.6,
+      "rmst_diff_mo": 3.3,
+      "published": {
+        "hr": 0.72,
+        "ci_lo": 0.58,
+        "ci_hi": 0.9,
+        "significant": true,
+        "median_exp": null,
+        "median_ref": null,
+        "source": "Douillard RAS analysis (final Ann Oncol 2014 DOI 10.1093/annonc/mdu141): extended RAS-WT PFS HR 0.72 (0.58-0.90) p=0.004"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": true,
+        "median_exp_ok": null,
+        "median_ref_ok": null,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "PASS",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_PRIME_PFS_rasWT.png",
+      "studyid": "20050203",
+      "source_file": "crc_ipd_features_backbone_v5.csv",
+      "sha256": "f86e1e06da14365459692706ca81e0e5672071d869045f27173978c20d38f706"
+    },
+    {
+      "label": "PRIME Douillard pmab+FOLFOX vs FOLFOX",
+      "endpoint": "OS",
+      "population": "extended RAS wild-type",
+      "arm_exp": 1,
+      "arm_ref": 0,
+      "n_exp": 207,
+      "n_ref": 194,
+      "events_exp": 132,
+      "events_ref": 139,
+      "median_exp_mo": 25.95,
+      "median_ref_mo": 20.57,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 0.813,
+      "rederived_ci_lo": 0.641,
+      "rederived_ci_hi": 1.033,
+      "rederived_p": 0.08975,
+      "logrank_p": 0.08916,
+      "ph_test_p": 0.8765,
+      "ph_ok": true,
+      "rmst_horizon_mo": 44.4,
+      "rmst_exp_mo": 26.19,
+      "rmst_ref_mo": 23.74,
+      "rmst_diff_mo": 2.44,
+      "published": {
+        "hr": 0.78,
+        "ci_lo": 0.62,
+        "ci_hi": 0.99,
+        "significant": true,
+        "median_exp": null,
+        "median_ref": null,
+        "source": "Douillard final Ann Oncol 2014 (DOI 10.1093/annonc/mdu141): RAS-WT OS HR 0.78 (0.62-0.99)"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": false,
+        "median_exp_ok": null,
+        "median_ref_ok": null,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "DISCREPANT",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_PRIME_OS_rasWT.png",
+      "studyid": "20050203",
+      "source_file": "crc_ipd_features_backbone_v5.csv",
+      "sha256": "f86e1e06da14365459692706ca81e0e5672071d869045f27173978c20d38f706"
+    },
+    {
+      "label": "PaniBSC Amado pmab+BSC vs BSC (monotherapy)",
+      "endpoint": "PFS",
+      "population": "KRAS exon-2 wild-type",
+      "arm_exp": 1,
+      "arm_ref": 0,
+      "n_exp": 94,
+      "n_ref": 96,
+      "events_exp": 89,
+      "events_ref": 96,
+      "median_exp_mo": 3.42,
+      "median_ref_mo": 1.68,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 0.445,
+      "rederived_ci_lo": 0.33,
+      "rederived_ci_hi": 0.601,
+      "rederived_p": 0.0,
+      "logrank_p": 0.0,
+      "ph_test_p": 0.1057,
+      "ph_ok": true,
+      "rmst_horizon_mo": 15.8,
+      "rmst_exp_mo": 4.37,
+      "rmst_ref_mo": 2.09,
+      "rmst_diff_mo": 2.28,
+      "published": {
+        "hr": 0.45,
+        "ci_lo": 0.34,
+        "ci_hi": 0.59,
+        "significant": true,
+        "median_exp": 2.83,
+        "median_ref": 1.68,
+        "source": "Amado JCO 2008 (DOI 10.1200/jco.2007.14.7116): KRAS-WT PFS HR 0.45 (0.34-0.59), median 12.3 vs 7.3 wk (2.83 vs 1.68 mo)"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": true,
+        "median_exp_ok": true,
+        "median_ref_ok": true,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "PASS",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_PaniBSC_PFS_krasWT.png",
+      "studyid": "20020408",
+      "source_file": "crc_ipd_features_backbone_v5.csv",
+      "sha256": "f86e1e06da14365459692706ca81e0e5672071d869045f27173978c20d38f706"
+    },
+    {
+      "label": "PaniBSC Amado pmab+BSC vs BSC (monotherapy)",
+      "endpoint": "OS",
+      "population": "KRAS exon-2 wild-type",
+      "arm_exp": 1,
+      "arm_ref": 0,
+      "n_exp": 96,
+      "n_ref": 99,
+      "events_exp": 82,
+      "events_ref": 91,
+      "median_exp_mo": 8.11,
+      "median_ref_mo": 7.59,
+      "landmark_month": null,
+      "landmark_exp": null,
+      "landmark_ref": null,
+      "rederived_hr": 0.953,
+      "rederived_ci_lo": 0.706,
+      "rederived_ci_hi": 1.285,
+      "rederived_p": 0.75055,
+      "logrank_p": 0.74719,
+      "ph_test_p": 0.526,
+      "ph_ok": true,
+      "rmst_horizon_mo": 25.4,
+      "rmst_exp_mo": 9.26,
+      "rmst_ref_mo": 9.08,
+      "rmst_diff_mo": 0.18,
+      "published": {
+        "hr": 0.99,
+        "ci_lo": 0.75,
+        "ci_hi": 1.29,
+        "significant": false,
+        "median_exp": null,
+        "median_ref": null,
+        "source": "Amado JCO 2008: KRAS-WT OS HR 0.99 (0.75-1.29) n.s. (76-77% BSC crossover to panitumumab)"
+      },
+      "checks": {
+        "point_in_published_ci": true,
+        "same_direction": true,
+        "concordant_significance": true,
+        "median_exp_ok": null,
+        "median_ref_ok": null,
+        "landmark_exp_ok": null,
+        "landmark_ref_ok": null
+      },
+      "status": "PASS",
+      "km_png": "/mnt/results/stc1010_moat/pds_extraction/km_PaniBSC_OS_krasWT.png",
+      "studyid": "20020408",
+      "source_file": "crc_ipd_features_backbone_v5.csv",
+      "sha256": "f86e1e06da14365459692706ca81e0e5672071d869045f27173978c20d38f706"
+    }
+  ],
+  "h4a_correction": {
+    "issue": "The prior H4a caveat called a HARM-direction hazard ratio 'a protective HR'. HR>1 is harm.",
+    "verdict": "Wording error in the prose caveat. The computation is correct; the interpretation sentence was wrong.",
+    "documented_value": {
+      "HR_per_+0.1_RDI": 1.112,
+      "ci": [
+        1.076,
+        1.15
+      ],
+      "p": 0.0,
+      "source": "s16_backbone_selection_axis_test.json"
+    },
+    "independent_rederivation": {
+      "model": "trial-stratified Cox PFS ~ RDI(per +0.1) + arm, strata=trial (20050181, PACCE, PRIME-264)",
+      "n": 2121,
+      "events": 1813,
+      "HR_per_+0.1_RDI": 1.111,
+      "ci": [
+        1.075,
+        1.148
+      ],
+      "p": 3.9178e-10,
+      "direction": "HARM (HR>1: higher measured RDI -> HIGHER progression hazard)",
+      "per_trial": {
+        "20050181_pmab_FOLFIRI_2L": {
+          "hr": 1.151,
+          "ci": [
+            1.073,
+            1.234
+          ],
+          "p": 9.132e-05,
+          "n": 460
+        },
+        "PACCE_20040249": {
+          "hr": 1.023,
+          "ci": [
+            0.962,
+            1.086
+          ],
+          "p": 0.471,
+          "n": 740,
+          "note": "n.s."
+        },
+        "PRIME264": {
+          "hr": 1.148,
+          "ci": [
+            1.095,
+            1.203
+          ],
+          "p": 1.121e-08,
+          "n": 921
+        }
+      }
+    },
+    "corrected_caveat": "H4a is HARM-direction (HR 1.111, higher measured RDI associates with SHORTER PFS). This is the signature of reverse causation / time-on-treatment confounding, NOT a causal dose effect: long survivors stay on treatment through many cycles and accumulate dose reductions (their average RDI drifts DOWN), while early progressors stop before reductions accrue (their RDI stays relatively HIGH). So higher measured RDI marks earlier progression. Confirmed by negative Spearman(RDI, PFS-time) in all three trials. Reclassified NON-CAUSAL / EXPLORATORY.",
+    "reverse_causation_evidence_spearman": {
+      "20050181_pmab_FOLFIRI_2L": {
+        "rho": -0.261,
+        "p": 1.26e-08
+      },
+      "PACCE_20040249": {
+        "rho": -0.151,
+        "p": 3.64e-05
+      },
+      "PRIME264": {
+        "rho": -0.217,
+        "p": 2.94e-11
+      },
+      "interpretation": "negative rho => higher measured RDI <-> shorter PFS time = time-on-treatment confounding"
+    },
+    "reclassification": "H4a downgraded from a dose-effect claim to a confounded association (exploratory). Pre-registered BH q retained for fidelity (no goalpost-moving).",
+    "h1_robustness_to_h4a_handling": {
+      "bh_fdr_4family_incl_h4a": {
+        "q_H1": 0.00028,
+        "q_H4a": 1.5671e-09
+      },
+      "bh_fdr_3family_drop_h4a": {
+        "q_H1": 0.00042
+      },
+      "conclusion": "H1 selection-axis interaction stays significant whether or not H4a is in the family. H4a is NOT load-bearing for the headline result."
+    },
+    "h4b_clean_randomized_contrast": {
+      "PACCE_20040249": {
+        "median_rdi_antiEGFR": 0.829,
+        "median_rdi_control": 0.863,
+        "delta": -0.034,
+        "p": 0.062291,
+        "n_antiEGFR": 413,
+        "n_control": 327
+      },
+      "PRIME264": {
+        "median_rdi_antiEGFR": 0.784,
+        "median_rdi_control": 0.799,
+        "delta": -0.015,
+        "p": 0.18623,
+        "n_antiEGFR": 460,
+        "n_control": 461
+      },
+      "interpretation": "Adding anti-EGFR lowers median backbone RDI only 1.5-3.4 pp, not significantly. Layering anti-EGFR onto FOLFOX does not materially compromise chemotherapy delivery."
+    }
+  },
+  "single_arm_deposits": {
+    "note": "Four deposits contain only one randomized arm (or, for Sanofi-136, only a neuroprotection contrast), so NO randomized anti-tumor HR is derivable. Harmonized descriptively; excluded from the validated-HR and hypothesis-test set. Event counts below are single-arm descriptive only.",
+    "MOSAIC_128": {
+      "n": 1122,
+      "arm_class": "adjuvant_LV5FU2_control",
+      "backbone": "LV5FU2",
+      "bev": 0,
+      "detail": "LV5FU2 control arm only (mFOLFOX4 experimental arm absent). Adjuvant stage II/III colon."
+    },
+    "HORIZON3_D8480C00013": {
+      "n": 690,
+      "arm_class": "1L_FOLFOX_bev_singlearm",
+      "backbone": "FOLFOX",
+      "bev": 1,
+      "detail": "FOLFOX + bevacizumab single arm (cediranib experimental arm absent). PFS absent in deposit; OS reconstructed. This is the one deposit whose backbone directly matches the STC-1010 BreAK CRC-001 backbone (mFOLFOX6 +/- bevacizumab) and it provides a contemporary 1L FOLFOX+bev survival reference distribution."
+    },
+    "Sanofi136_EFC5505": {
+      "n": 434,
+      "arm_class": "1L_FOLFOX4_placebo_singlearm",
+      "backbone": "FOLFOX4",
+      "bev": 0,
+      "detail": "Xaliproden is a NEUROPROTECTANT, not an anti-tumor agent. Harmonized slice is the placebo + FOLFOX4 single arm. Any parent-trial 'arm' contrast is a neuroprotection contrast on a common backbone - NOT an efficacy comparison. Backbone reference only."
+    },
+    "VELOUR_131": {
+      "n": 610,
+      "arm_class": "2L_FOLFIRI_control",
+      "backbone": "FOLFIRI",
+      "bev": 0,
+      "detail": "Placebo + FOLFIRI control arm only (aflibercept arm absent). Disposition-level domain only; no usable TTE recovered, so pfs/os left explicitly missing."
+    }
+  },
+  "deposit_mislabel": {
+    "finding": "The deposit carried as 'PEAK_263' (caslib Colorec_Amgen_2006_263) is NOT PEAK. On-disk STUDYID = 20050181 for 100% of 946 rows; arms Panitumumab+FOLFIRI (471) vs FOLFIRI alone (475). That is Amgen 20050181 = Peeters, 2L panitumumab+FOLFIRI vs FOLFIRI. True PEAK (Schwartzberg, 1L pmab+mFOLFOX6 vs bev+mFOLFOX6) is absent from the deposit.",
+    "reconciliation": "The prior 'PEAK HR=0.782, p=0.0105' re-derives exactly as the 20050181 KRAS-WT PFS HR (0.782 [0.648-0.944], p=0.01047; median 6.93 vs 4.40 mo). The number was always real and reproducible - the error was the STUDY LABEL, not the statistic. Validated against Peeters (Ann Oncol 2014 final HR 0.82 [0.69-0.97]; JCO 2010 primary 0.73 [0.59-0.90]).",
+    "true_peak_reference": "PEAK KRAS-WT PFS HR 0.87 (0.65-1.17) n.s. (Schwartzberg JCO 2014, DOI 10.1200/jco.2013.53.2473) - a different value the 0.782 does NOT correspond to."
+  },
+  "mosaic_correction": {
+    "correction": "MOSAIC arm_class relabel",
+    "file": "crc_ipd_harmonized_v3.csv",
+    "backup": "crc_ipd_harmonized_v3.PRE_MOSAIC_FIX_2026-08-01.csv",
+    "evidence": {
+      "raw_demog_ARM_value_counts": {
+        "B": 1122
+      },
+      "raw_demog_DOSE_FMT": "LV5FU2",
+      "n_demog_rows": 1122,
+      "mosaic_lv5fu2_arm_published_n": 1123,
+      "source": "Andre et al. NEJM 2004 (MOSAIC); PDS caslib Colorec_SanofiU_1998_128"
+    },
+    "change": {
+      "from": "adjuvant_FOLFOX",
+      "to": "adjuvant_LV5FU2_control",
+      "n_rows_changed": 183,
+      "n_mosaic_rows": 183,
+      "residual_mislabeled": 0
+    },
+    "sha256_before": "6b51f2a28a4c2b3cdf11727c89836582787f0ebbace7428ee1e98a521c488972",
+    "sha256_after": "d403e6f5b24fd86ecf1c3046207bae811ab71771a67536c7ad354a140fee6613",
+    "applied_utc": "2026-08-01T20:07:20Z"
+  },
+  "known_limitations": [
+    "Deposit subsets are smaller than published ITT (PACCE 672/823; PRIME 935/1183), attenuating significance without changing direction or point estimate (drives the 4 DISCREPANT / point-concordant contrasts).",
+    "Extended-RAS 'WT' requires full 6-exon KRAS/NRAS ascertainment, reducing N (PRIME RASext-typed 842; PaniBSC 277).",
+    "HORIZON-III and Sanofi-136 are single-arm in-deposit; Sanofi-136 is a neuroprotectant trial (backbone reference only).",
+    "H4a RDI->PFS association is confounded by reverse causation; the clean randomized dose signal is H4b.",
+    "treat x bevacizumab is perfectly confounded with trial (PACCE is the only bev=1 deposit) and is therefore descriptive, not a confirmatory estimate. The anti-EGFR+bev contraindication is encoded categorically in safety_policy."
+  ],
+  "published_anchors": {
+    "20050181_Peeters": {
+      "JCO_2010_primary": "HR 0.73 (0.59-0.90)",
+      "AnnOncol_2014_final": "HR 0.82 (0.69-0.97)",
+      "doi": "10.1093/annonc/mdt523"
+    },
+    "N0147_Alberts": {
+      "DFS_KRAS_WT": "1.21 (0.98-1.49) P=.08",
+      "doi": "10.1001/jama.2012.385"
+    },
+    "PACCE_Hecht": {
+      "oxaliplatin_cohort_PFS": "1.27 (1.06-1.52)",
+      "oxaliplatin_cohort_OS": "1.43 (1.11-1.83)",
+      "doi": "10.1200/JCO.2008.19.8135"
+    },
+    "PRIME_Douillard": {
+      "KRAS_WT_PFS_JCO_2010": "0.80 (0.67-0.95)",
+      "extRAS_WT_PFS_AnnOncol_2014": "0.72 (0.58-0.90)",
+      "extRAS_WT_OS_AnnOncol_2014": "0.78 (0.62-0.99)",
+      "doi_primary": "10.1200/jco.2009.27.4860",
+      "doi_final": "10.1093/annonc/mdu141"
+    },
+    "PaniBSC_Amado": {
+      "KRAS_WT_PFS": "0.45 (0.34-0.59)",
+      "KRAS_WT_OS": "0.99 (0.75-1.29) n.s. (76-77% crossover)",
+      "doi": "10.1200/jco.2007.14.7116"
+    },
+    "PEAK_Schwartzberg_absent_from_deposits": {
+      "KRAS_WT_PFS": "0.87 (0.65-1.17) n.s.",
+      "doi": "10.1200/jco.2013.53.2473"
+    }
+  },
+  "vendoring_record": {
+    "vendored_for": "backend/pds_break \u2014 provenance for crc_ipd_features_backbone_v5.csv",
+    "vendored_from": "crc_backbone_source_of_truth.json (Brenus CRC backbone evidence wall)",
+    "upstream_sha256": "12102636d176515a94111150b5e0ca261b1e913df9192102ce0a8db1a79ecbd7",
+    "upstream_bytes": 55600,
+    "scope": "backbone provenance only. This is NOT the full upstream document.",
+    "read_by_code": false,
+    "excised_blocks": {
+      "audit_adjudication": "restates the same HR in prose",
+      "hypothesis_battery": "carries H1 antiEGFR_HR_in_RAS_WT.hr as a live numeric",
+      "integration_contract": "three payloads carry it, including a fallback_estimate a downstream consumer would read as live",
+      "safety_policy": "safety_policy.ras_gating.evidence.pooled_antiEGFR_PFS_HR_RAS_WT is the withdrawn value itself"
+    },
+    "excised_because": "PDS_BREAK_INTEGRATION_SPEC.md acceptance test 4: the pooled anti-EGFR PFS hazard ratio in RAS-WT is a RETIRED LABEL (see the registry below for the token; it is deliberately not restated here). Vendoring the full document would have reintroduced it into this repo as a live machine-readable value, inside an integration_contract and a fallback_estimate \u2014 precisely the reintroduction path acceptance test 4 exists to close. The blocks are excised, not rewritten: rewriting a withdrawn number to a 'corrected' one would be a second assertion. The upstream sha256 above makes the excision auditable and reversible.",
+    "retired_label_registry": "backend/pds_break/spec.py::RETIRED_LABELS",
+    "blocks_retained": [
+      "meta",
+      "data_provenance",
+      "validation_summary",
+      "validated_hr_contrasts",
+      "h4a_correction",
+      "single_arm_deposits",
+      "deposit_mislabel",
+      "mosaic_correction",
+      "known_limitations"
+    ]
+  }
+}
