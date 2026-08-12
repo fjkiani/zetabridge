@@ -5,7 +5,7 @@
   "built_utc": "2026-08-04T23:34:33.860051+00:00",
   "description": "Honest GENIE R20 enrichment feature feed. Tissue panel TMB only. MSI unavailable in R20-public clinical. Poison CSV refused. NOT Guardant plasma pTMB. Does NOT soft-unblock 8D-04.",
   "source_matrix": {
-    "path": "datasets/genie_r20/crc_tmb_msi_matrix.parquet",
+    "path": "datasets/genie_r20/crc_tmb_matrix.parquet",
     "sha256": "308f4325a59a102e307a66e9213b59593c869c1d139ef65564d4509256f03121",
     "n_rows": 24109,
     "n_patients": 22782,
@@ -106,5 +106,6 @@
     "fit_B ranking"
   ],
   "NOT_8D04_unblock": true,
-  "RUO": "Research Use Only. Not clinical decision support."
+  "RUO": "Research Use Only. Not clinical decision support.",
+  "audit_2026_08_hex_s1_rename": "AUDIT_2026-08_HEX S-1: renamed from crc_tmb_msi_matrix.* (MSI null in 24109/24109 rows); see datasets/genie_r20/MSI_ABSENT.md"
 }

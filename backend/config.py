@@ -40,6 +40,13 @@ class Config:
     USE_LEGACY_STORE = os.environ.get("USE_LEGACY_STORE", "1") == "1"
     LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
 
+    # --- Deployment environment (audit S-4) -------------------------------
+    # Gates the synthetic-seed refusals in services/synthetic_seed_guard.py.
+    # "production"/"prod" activates them; anything else is permissive.
+    # There is deliberately NO flag that disables the guard while ENV=production.
+    ENV = (os.environ.get("ENV") or os.environ.get("ENVIRONMENT") or "development").strip().lower()
+    IS_PRODUCTION = ENV in ("production", "prod")
+
     # CRC IPD clinical backbone — lifespan upsert (hash-gated)
     CRC_IPD_SEED_ON_BOOT = os.environ.get("CRC_IPD_SEED_ON_BOOT", "0") == "1"
     CRC_IPD_DSN = os.environ.get("CRC_IPD_DSN", "")  # falls back to DATABASE_URL in seeder

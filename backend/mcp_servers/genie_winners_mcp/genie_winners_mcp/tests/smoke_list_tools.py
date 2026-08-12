@@ -28,7 +28,7 @@ def main() -> int:
 
     assert len(TOOL_IDS) >= 13
     assert is_poison_path("foo.QUARANTINED.csv") is True
-    assert is_poison_path("crc_tmb_msi_matrix.parquet") is False
+    assert is_poison_path("crc_tmb_matrix.parquet") is False
     assert refuse_poison_path("x.poison.csv")["ok"] is False
     assert not_implemented("genie.list_assets")["error"].startswith("NOT_IMPLEMENTED:")
 

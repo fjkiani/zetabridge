@@ -8,8 +8,8 @@
 
 | Artifact | Path |
 |----------|------|
-| Joined CRC matrix (CSV) | `crc_tmb_msi_matrix.csv` |
-| Joined CRC matrix (parquet) | `crc_tmb_msi_matrix.parquet` |
+| Joined CRC matrix (CSV) | `crc_tmb_matrix.csv` |
+| Joined CRC matrix (parquet) | `crc_tmb_matrix.parquet` |
 | QC receipt | `crc_tmb_msi_qc_receipt.json` |
 | Provenance | `crc_tmb_msi_provenance.json` |
 | Raw R20 | `raw/r20_public/` |
@@ -47,7 +47,7 @@
 
 ## Builder
 
-`zetabridge/scripts/s14/build_genie_r20_crc_tmb_msi_matrix.py`
+`zetabridge/scripts/s14/build_genie_r20_crc_tmb_matrix.py`
 
 Honest enrichment prior (unchanged, IPD/published):  
 `bayesian_prior_enrichment_feed_v3_psm.json`

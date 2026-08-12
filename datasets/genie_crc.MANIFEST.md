@@ -4,7 +4,7 @@
 
 | Artifact | Notes |
 |----------|-------|
-| `crc_tmb_msi_matrix.csv` / `.parquet` | Native GENIE R20-public CRC (n=24,109); **tissue panel TMB**, MSI null |
+| `crc_tmb_matrix.csv` / `.parquet` | Native GENIE R20-public CRC (n=24,109); **tissue panel TMB**, MSI null |
 | `crc_tmb_msi_qc_receipt.json` | QC |
 | `crc_tmb_msi_provenance.json` | Provenance |
 | `RECEIPT.md` | Human receipt |
@@ -22,5 +22,5 @@ patient_selection_enrichment_v1.QUARANTINED.csv  # poison
 crc_tmb_msi_matrix.cbioportal_bridge.QUARANTINE.*
 ```
 
-**Builder:** `scripts/s14/build_genie_r20_crc_tmb_msi_matrix.py`  
+**Builder:** `scripts/s14/build_genie_r20_crc_tmb_matrix.py`  
 **Does NOT soft-unblock 8D-04.** Tissue TMB ≠ Guardant pTMB.
