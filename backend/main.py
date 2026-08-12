@@ -26,6 +26,24 @@ async def lifespan(app: FastAPI):
 
     _log = logging.getLogger("zetabridge")
 
+    # --- Audit S-4: synthetic-seed production guard -----------------------
+    # Runs FIRST, before any store is opened. Raises if a registered synthetic
+    # seeder ships in a production package without its call-site refusal, and
+    # enforces the zeta_store.py no-conflation invariant that was previously
+    # asserted in prose only. Both are hard failures under ENV=production.
+    from services.synthetic_seed_guard import (
+        assert_live_store_not_conflated,
+        enforce_no_synthetic_seeds_in_production,
+    )
+
+    app.state.synthetic_seed_guard = enforce_no_synthetic_seeds_in_production()
+    app.state.live_store_invariant = assert_live_store_not_conflated()
+    _log.info(
+        "S-4 synthetic-seed guard: env=%s unguarded=%s",
+        app.state.synthetic_seed_guard["env"],
+        app.state.synthetic_seed_guard["unguarded"],
+    )
+
     if cfg.USE_LEGACY_STORE:
         from legacy_app import legacy_startup, legacy_shutdown
 
@@ -42,12 +60,18 @@ async def lifespan(app: FastAPI):
             pass
 
     # Clinical backbone: CRC IPD → Postgres (env + content-hash gated)
-    try:
-        from services.crc_ipd_seed import seed_crc_ipd_if_configured
+    from services.crc_ipd_seed import RetiredArtifactSeedRefusal, seed_crc_ipd_if_configured
 
+    try:
         seed_result = seed_crc_ipd_if_configured()
         _log.info("CRC IPD lifespan seed: %s", seed_result)
         app.state.crc_ipd_seed = seed_result
+    except RetiredArtifactSeedRefusal:
+        # Spec acceptance test 7: this one must be LOUD. The generic handler
+        # below turns failures into a WARNING and a /health field; a retired
+        # backbone entering the serving path is not a warning.
+        _log.error("CRC IPD lifespan seed REFUSED (retired artifact)", exc_info=True)
+        raise
     except Exception as exc:
         _log.warning("CRC IPD lifespan seed failed: %s", exc)
         app.state.crc_ipd_seed = {"crc_ipd_seed": "error", "error": str(exc)}
@@ -56,13 +80,23 @@ async def lifespan(app: FastAPI):
     if cfg.USE_LEGACY_STORE:
         from legacy_app import legacy_shutdown
 
-        # Seed biotech research data into DuckDB
-        try:
-            from data.biotech.seed_biotech import seed_biotech_tables
+        # Seed biotech research data into DuckDB.
+        # Audit S-4: this data is synthetic (`random.seed(42)`, TCGA-shaped).
+        # Production skips it explicitly; the decorator on seed_biotech_tables
+        # raises if anything else reaches it under ENV=production.
+        if cfg.IS_PRODUCTION:
+            _log.error(
+                "[S-4] ENV=%s: refusing to seed synthetic biotech demo tables into %s",
+                cfg.ENV,
+                cfg.DUCKDB_PATH,
+            )
+        else:
+            try:
+                from data.biotech.seed_biotech import seed_biotech_tables
 
-            seed_biotech_tables()
-        except Exception as exc:
-            _log.warning("Biotech seed skipped: %s", exc)
+                seed_biotech_tables()
+            except Exception as exc:
+                _log.warning("Biotech seed skipped: %s", exc)
         await legacy_shutdown()
 
 
@@ -79,10 +113,22 @@ app.add_middleware(
 
 @app.get("/health")
 async def health():
-    out = {"status": "ok"}
+    out = {"status": "ok", "env": cfg.ENV}
     seed = getattr(app.state, "crc_ipd_seed", None)
     if seed is not None:
         out["crc_ipd_seed"] = seed
+    guard = getattr(app.state, "synthetic_seed_guard", None)
+    if guard is not None:
+        # Surface the S-4 posture, not the full per-seed dump.
+        out["synthetic_seed_guard"] = {
+            k: guard[k]
+            for k in ("audit_finding", "env", "is_production", "registered", "unguarded",
+                      "shipping_in_package", "status")
+            if k in guard
+        }
+    inv = getattr(app.state, "live_store_invariant", None)
+    if inv is not None:
+        out["live_store_invariant"] = inv["status"]
     return out
 
 

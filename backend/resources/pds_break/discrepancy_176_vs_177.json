@@ -1,0 +1,44 @@
+{
+  "admissible_resolutions": 134,
+  "bounded": true,
+  "candidate_kras_tally": {
+    "FAILED": 2,
+    "WT": 118,
+    "null": 14
+  },
+  "candidate_pool_n": 290,
+  "candidate_ras_extended_tally": {
+    "MUT": 22,
+    "WT": 90,
+    "null": 22
+  },
+  "comparison": {
+    "contamination_band_width_pp": 6.179655977914631,
+    "ratio_band_to_discrepancy": 34.01314700156525,
+    "ratio_sampling_ci_to_discrepancy": 75.9769029142779,
+    "sampling_ci_width_pp": 13.803813044880869
+  },
+  "independent_resolution": {
+    "events": 161,
+    "median_pfs_days": 273.0,
+    "n": 177
+  },
+  "interpretation": "the discrepancy is unresolved and is not the binding uncertainty: its worst-case effect on S(365) is smaller than both the contamination band and the sampling interval by more than an order of magnitude. This bounds the discrepancy; it does not close order O20.",
+  "kras_wt_dominates_candidates": "the admissible set is dominated by KRAS wild-type subjects, which argues against the 177 resolution being a pure KRAS-typing difference",
+  "method": "exhaustive single-subject enumeration over the randomised arm with complete PFS, Kaplan-Meier refit per candidate, log-log CI",
+  "note": "176 vs 177 unresolved; see order O20",
+  "order": "O20",
+  "resolution_required": "publish the symmetric difference by subject ID",
+  "s365_max_abs_delta_pp": 0.1816843345201269,
+  "s365_max_over_admissible": 0.29085672828310283,
+  "s365_min_over_admissible": 0.2907114753303333,
+  "status": "unresolved",
+  "symmetric_difference_identifiable": false,
+  "this_table": {
+    "events": 160,
+    "median_pfs_days": 273.0,
+    "n": 176,
+    "s365": 0.2925283186755346
+  },
+  "why_not_identifiable": "134 distinct single-subject additions each reproduce (n=177, events=161, median=273.0) exactly. The subject is not recoverable from this backbone and will not be guessed."
+}

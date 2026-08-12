@@ -1,0 +1,822 @@
+{
+  "artifact": "tmb_cross_assay_comparability.json",
+  "audit_item": "AUDIT_2026-08_HEX S-2 (secondary evaluation)",
+  "generated_utc": "2026-08-10T23:34:40Z",
+  "generator": "scripts/s14/measure_tmb_cross_assay_comparability.py",
+  "source_matrix": "crc_tmb_matrix.csv",
+  "source_matrix_sha256": "61fed244a497a7ad0fe5be91f2879a8f04a6eaec0f57938f5082e8ef02fb95b6",
+  "source_matrix_rows_parsed": 24109,
+  "claim": "tmb_mut_per_mb is not on a common scale across the sequencing assays in this corpus. A fixed mut/Mb threshold applied corpus-wide partitions samples substantially by assay rather than by tumour biology.",
+  "why_this_is_stronger_than_the_audit_argument": "AUDIT_2026-08_HEX S-2 rejects the Immunoscore-IC proxy because no calibration exists between tissue TMB and that IHC assay - a missing-mapping argument that a future publication could satisfy. The measurements below reject the proxy at the level of the input variable: the thresholded quantity does not have a single meaning across this corpus, so no calibration to any downstream assay can repair it. The refusal therefore does not expire.",
+  "marginal_and_variance": {
+    "measured_by": "scripts/s14/build_enrichment_matrix.py::_measure_cross_assay_comparability",
+    "value_column": "tmb_mut_per_mb",
+    "unit": "mutations per megabase",
+    "n_samples": 24109,
+    "n_samples_positive": 22625,
+    "n_assays": 79,
+    "n_assays_in_variance_decomposition": 47,
+    "min_samples_per_assay": 20,
+    "spearman_rho_panel_genes_vs_tmb": -0.3954,
+    "ols_slope_log10_tmb_on_log10_panel_genes": -1.1588,
+    "pure_denominator_slope": -1.0,
+    "between_assay_variance_fraction": 0.71,
+    "icc1": 0.7302,
+    "retired_cut_mut_per_mb": 20.0,
+    "pooled_fraction_at_or_above_retired_cut": 0.2705,
+    "by_panel_size_stratum": {
+      "0-59": {
+        "n": 3483,
+        "median_mut_per_mb": 89.9523,
+        "fraction_at_or_above_retired_cut": 1.0,
+        "max_mut_per_mb": 411764.7059
+      },
+      "60-149": {
+        "n": 722,
+        "median_mut_per_mb": 31.1685,
+        "fraction_at_or_above_retired_cut": 0.626,
+        "max_mut_per_mb": 105769.2308
+      },
+      "150-349": {
+        "n": 2233,
+        "median_mut_per_mb": 8.682,
+        "fraction_at_or_above_retired_cut": 0.1876,
+        "max_mut_per_mb": 81455.8059
+      },
+      "350-599": {
+        "n": 15836,
+        "median_mut_per_mb": 5.9775,
+        "fraction_at_or_above_retired_cut": 0.1112,
+        "max_mut_per_mb": 5261.7004
+      },
+      ">=600": {
+        "n": 351,
+        "median_mut_per_mb": 0.8284,
+        "fraction_at_or_above_retired_cut": 0.0114,
+        "max_mut_per_mb": 139.7415
+      }
+    },
+    "widest_same_corpus_split": {
+      "highest_median_assay": "WAKE-CLINICAL-T7",
+      "highest_median_mut_per_mb": 2629.2726,
+      "highest_median_n": 106,
+      "highest_fraction_at_or_above_retired_cut": 1.0,
+      "lowest_median_assay": "VHIO-300",
+      "lowest_median_mut_per_mb": 0.2991,
+      "lowest_median_n": 404,
+      "lowest_fraction_at_or_above_retired_cut": 0.0,
+      "median_ratio": 8791.67
+    },
+    "interpretation": "The retired IMMUNOSCORE_IC proxy thresholded this column at 20.0 mut/Mb across every assay at once. The fractions above are not flat across panel size, so that cut sorts patients by sequencing assay before it sorts them by tumour biology. This is a measurement-level refusal and is independent of, and stronger than, the absence of a TMB-to-Immunoscore-IC calibration.",
+    "admits_threshold_across_assays": false
+  },
+  "within_institution_controls": {
+    "rationale": "Between-assay variance alone is confoundable with case mix. Contrasting two assays run by the same centre holds referral population and workflow approximately fixed and varies the panel.",
+    "n_centers_running_multiple_eligible_assays": 15,
+    "median_ratio_across_centers": 2.2,
+    "max_ratio_across_centers": 488.28,
+    "min_ratio_across_centers": 1.04,
+    "n_centers_with_ratio_at_least_10x": 5,
+    "controls": [
+      {
+        "center": "VHIO",
+        "n_eligible_assays": 2,
+        "high_assay": "VHIO-COLORECTAL-V01",
+        "high_n": 228,
+        "high_panel_genes_median": 60.0,
+        "high_median_mut_per_mb": 146.028,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "VHIO-300",
+        "low_n": 404,
+        "low_panel_genes_median": 435.0,
+        "low_median_mut_per_mb": 0.2991,
+        "low_fraction_at_or_above_retired_cut": 0.0,
+        "median_ratio": 488.28,
+        "retired_cut_disagreement_pp": 100.0,
+        "mann_whitney": {
+          "u_statistic": 92112.0,
+          "z": 20.946,
+          "p_value_log10": -96.69,
+          "p_value": 2.0416e-97,
+          "n_group_a": 228,
+          "n_group_b": 404,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "JHU",
+        "n_eligible_assays": 2,
+        "high_assay": "JHU-50GP",
+        "high_n": 1089,
+        "high_panel_genes_median": 50,
+        "high_median_mut_per_mb": 89.9523,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "JHU-500STP",
+        "low_n": 233,
+        "low_panel_genes_median": 760,
+        "low_median_mut_per_mb": 0.5523,
+        "low_fraction_at_or_above_retired_cut": 0.0,
+        "median_ratio": 162.88,
+        "retired_cut_disagreement_pp": 100.0,
+        "mann_whitney": {
+          "u_statistic": 253737.0,
+          "z": 24.3588,
+          "p_value_log10": -130.3303,
+          "p_value": 4.6741e-131,
+          "n_group_a": 1089,
+          "n_group_b": 233,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "UHN",
+        "n_eligible_assays": 5,
+        "high_assay": "UHN-48-V1",
+        "high_n": 231,
+        "high_panel_genes_median": 48,
+        "high_median_mut_per_mb": 83.2778,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "UHN-TSO500-V1",
+        "low_n": 89,
+        "low_panel_genes_median": 523,
+        "low_median_mut_per_mb": 2.3909,
+        "low_fraction_at_or_above_retired_cut": 0.0112,
+        "median_ratio": 34.83,
+        "retired_cut_disagreement_pp": 98.88,
+        "mann_whitney": {
+          "u_statistic": 20559.0,
+          "z": 14.0072,
+          "p_value_log10": -43.8513,
+          "p_value": 1.4082e-44,
+          "n_group_a": 231,
+          "n_group_b": 89,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "PROV",
+        "n_eligible_assays": 5,
+        "high_assay": "PROV-FOCUS-V1",
+        "high_n": 77,
+        "high_panel_genes_median": 46,
+        "high_median_mut_per_mb": 46.215,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "PROV-TRISEQ-V2",
+        "low_n": 41,
+        "low_panel_genes_median": 331,
+        "low_median_mut_per_mb": 4.0632,
+        "low_fraction_at_or_above_retired_cut": 0.0,
+        "median_ratio": 11.37,
+        "retired_cut_disagreement_pp": 100.0,
+        "mann_whitney": {
+          "u_statistic": 3157.0,
+          "z": 10.0314,
+          "p_value_log10": -22.9549,
+          "p_value": 1.1095e-23,
+          "n_group_a": 77,
+          "n_group_b": 41,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "YALE",
+        "n_eligible_assays": 2,
+        "high_assay": "YALE-HSM-V1",
+        "high_n": 38,
+        "high_panel_genes_median": 50.0,
+        "high_median_mut_per_mb": 89.9523,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "YALE-OCP-V3",
+        "low_n": 142,
+        "low_panel_genes_median": 146.0,
+        "low_median_mut_per_mb": 8.5859,
+        "low_fraction_at_or_above_retired_cut": 0.0704,
+        "median_ratio": 10.48,
+        "retired_cut_disagreement_pp": 92.96,
+        "mann_whitney": {
+          "u_statistic": 5357.0,
+          "z": 9.4283,
+          "p_value_log10": -20.38,
+          "p_value": 4.1688e-21,
+          "n_group_a": 38,
+          "n_group_b": 142,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "VICC",
+        "n_eligible_assays": 4,
+        "high_assay": "VICC-01-SOLIDTUMOR",
+        "high_n": 85,
+        "high_panel_genes_median": 31,
+        "high_median_mut_per_mb": 51.9778,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "VICC-02-XTV4",
+        "low_n": 79,
+        "low_panel_genes_median": 648,
+        "low_median_mut_per_mb": 6.1177,
+        "low_fraction_at_or_above_retired_cut": 0.0253,
+        "median_ratio": 8.5,
+        "retired_cut_disagreement_pp": 97.47,
+        "mann_whitney": {
+          "u_statistic": 6634.0,
+          "z": 11.006,
+          "p_value_log10": -27.4469,
+          "p_value": 3.5737e-28,
+          "n_group_a": 85,
+          "n_group_b": 79,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "UCHI",
+        "n_eligible_assays": 3,
+        "high_assay": "UCHI-ONCOSCREEN50-V1",
+        "high_n": 74,
+        "high_panel_genes_median": 55.0,
+        "high_median_mut_per_mb": 179.2275,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "UCHI-ONCOPLUS147-V1",
+        "low_n": 64,
+        "low_panel_genes_median": 147.0,
+        "low_median_mut_per_mb": 28.7983,
+        "low_fraction_at_or_above_retired_cut": 0.875,
+        "median_ratio": 6.22,
+        "retired_cut_disagreement_pp": 12.5,
+        "mann_whitney": {
+          "u_statistic": 4732.0,
+          "z": 10.1173,
+          "p_value_log10": -23.3345,
+          "p_value": 4.6294e-24,
+          "n_group_a": 74,
+          "n_group_b": 64,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "WAKE",
+        "n_eligible_assays": 2,
+        "high_assay": "WAKE-CLINICAL-T7",
+        "high_n": 106,
+        "high_panel_genes_median": 261.0,
+        "high_median_mut_per_mb": 2629.2726,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "WAKE-CLINICAL-DX1",
+        "low_n": 121,
+        "low_panel_genes_median": 313,
+        "low_median_mut_per_mb": 1194.1317,
+        "low_fraction_at_or_above_retired_cut": 1.0,
+        "median_ratio": 2.2,
+        "retired_cut_disagreement_pp": 0.0,
+        "mann_whitney": {
+          "u_statistic": 9972.0,
+          "z": 7.2285,
+          "p_value_log10": -12.3114,
+          "p_value": 4.8818e-13,
+          "n_group_a": 106,
+          "n_group_b": 121,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "UCSF",
+        "n_eligible_assays": 3,
+        "high_assay": "UCSF-IDTV5-TO",
+        "high_n": 242,
+        "high_panel_genes_median": 531.0,
+        "high_median_mut_per_mb": 5.597,
+        "high_fraction_at_or_above_retired_cut": 0.0744,
+        "low_assay": "UCSF-IDTV5-TN",
+        "low_n": 48,
+        "low_panel_genes_median": 531.0,
+        "low_median_mut_per_mb": 3.2923,
+        "low_fraction_at_or_above_retired_cut": 0.125,
+        "median_ratio": 1.7,
+        "retired_cut_disagreement_pp": -5.06,
+        "mann_whitney": {
+          "u_statistic": 8785.5,
+          "z": 5.6152,
+          "p_value_log10": -7.7069,
+          "p_value": 1.9639e-08,
+          "n_group_a": 242,
+          "n_group_b": 48,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "COLU",
+        "n_eligible_assays": 2,
+        "high_assay": "COLU-CSTP-V1",
+        "high_n": 132,
+        "high_panel_genes_median": 45.0,
+        "high_median_mut_per_mb": 130.1801,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "COLU-CSTP-V2",
+        "low_n": 604,
+        "low_panel_genes_median": 48.0,
+        "low_median_mut_per_mb": 77.7766,
+        "low_fraction_at_or_above_retired_cut": 1.0,
+        "median_ratio": 1.67,
+        "retired_cut_disagreement_pp": 0.0,
+        "mann_whitney": {
+          "u_statistic": 63563.0,
+          "z": 10.8177,
+          "p_value_log10": -26.5469,
+          "p_value": 2.8388e-27,
+          "n_group_a": 132,
+          "n_group_b": 604,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "MDA",
+        "n_eligible_assays": 2,
+        "high_assay": "MDA-46-V1",
+        "high_n": 232,
+        "high_panel_genes_median": 46.0,
+        "high_median_mut_per_mb": 145.3488,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "MDA-50-V1",
+        "low_n": 294,
+        "low_panel_genes_median": 50.0,
+        "low_median_mut_per_mb": 89.9523,
+        "low_fraction_at_or_above_retired_cut": 1.0,
+        "median_ratio": 1.62,
+        "retired_cut_disagreement_pp": 0.0,
+        "mann_whitney": {
+          "u_statistic": 47122.0,
+          "z": 7.5995,
+          "p_value_log10": -13.5269,
+          "p_value": 2.9725e-14,
+          "n_group_a": 232,
+          "n_group_b": 294,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "DFCI",
+        "n_eligible_assays": 4,
+        "high_assay": "DFCI-ONCOPANEL-2",
+        "high_n": 735,
+        "high_panel_genes_median": 300,
+        "high_median_mut_per_mb": 7.8138,
+        "high_fraction_at_or_above_retired_cut": 0.1129,
+        "low_assay": "DFCI-ONCOPANEL-3.1",
+        "low_n": 2870,
+        "low_panel_genes_median": 447.0,
+        "low_median_mut_per_mb": 5.0785,
+        "low_fraction_at_or_above_retired_cut": 0.0784,
+        "median_ratio": 1.54,
+        "retired_cut_disagreement_pp": 3.45,
+        "mann_whitney": {
+          "u_statistic": 1531542.0,
+          "z": 18.9609,
+          "p_value_log10": -79.4451,
+          "p_value": 3.5886e-80,
+          "n_group_a": 735,
+          "n_group_b": 2870,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "DUKE",
+        "n_eligible_assays": 3,
+        "high_assay": "DUKE-F1-DX1",
+        "high_n": 440,
+        "high_panel_genes_median": 324.0,
+        "high_median_mut_per_mb": 10.3282,
+        "high_fraction_at_or_above_retired_cut": 0.0636,
+        "low_assay": "DUKE-F1-T7",
+        "low_n": 135,
+        "low_panel_genes_median": 322,
+        "low_median_mut_per_mb": 7.4223,
+        "low_fraction_at_or_above_retired_cut": 0.0667,
+        "median_ratio": 1.39,
+        "retired_cut_disagreement_pp": -0.3,
+        "mann_whitney": {
+          "u_statistic": 40394.0,
+          "z": 6.3435,
+          "p_value_log10": -9.6485,
+          "p_value": 2.2464e-10,
+          "n_group_a": 440,
+          "n_group_b": 135,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "MSK",
+        "n_eligible_assays": 4,
+        "high_assay": "MSK-IMPACT410",
+        "high_n": 925,
+        "high_panel_genes_median": 410,
+        "high_median_mut_per_mb": 6.6329,
+        "high_fraction_at_or_above_retired_cut": 0.1005,
+        "low_assay": "MSK-IMPACT505",
+        "low_n": 4399,
+        "low_panel_genes_median": 505,
+        "low_median_mut_per_mb": 5.5519,
+        "low_fraction_at_or_above_retired_cut": 0.1432,
+        "median_ratio": 1.19,
+        "retired_cut_disagreement_pp": -4.27,
+        "mann_whitney": {
+          "u_statistic": 2098999.0,
+          "z": 1.5201,
+          "p_value_log10": -0.8912,
+          "p_value": 0.12848,
+          "n_group_a": 925,
+          "n_group_b": 4399,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      },
+      {
+        "center": "NKI",
+        "n_eligible_assays": 2,
+        "high_assay": "NKI-TSACP-MISEQ-NGS",
+        "high_n": 262,
+        "high_panel_genes_median": 48.0,
+        "high_median_mut_per_mb": 55.5185,
+        "high_fraction_at_or_above_retired_cut": 1.0,
+        "low_assay": "NKI-CHPV2-SOCV2-NGS",
+        "low_n": 287,
+        "low_panel_genes_median": 52,
+        "low_median_mut_per_mb": 53.3789,
+        "low_fraction_at_or_above_retired_cut": 1.0,
+        "median_ratio": 1.04,
+        "retired_cut_disagreement_pp": 0.0,
+        "mann_whitney": {
+          "u_statistic": 49297.0,
+          "z": 6.3624,
+          "p_value_log10": -9.7019,
+          "p_value": 1.9867e-10,
+          "n_group_a": 262,
+          "n_group_b": 287,
+          "tie_corrected": true,
+          "method": "Mann-Whitney U, normal approximation with tie correction and continuity correction"
+        }
+      }
+    ],
+    "dose_response": {
+      "question": "Within a centre, does the TMB gap scale with the panel-size gap? A slope near zero falsifies the panel-size account.",
+      "n_centers": 15,
+      "regression": "log10(median TMB ratio) ~ log10(gene-count ratio, larger panel in the denominator)",
+      "slope": 1.3649,
+      "intercept": 0.1785,
+      "pearson_r": 0.802,
+      "spearman_rho": 0.7714,
+      "internal_negative_control": {
+        "definition": "centres whose two assays differ in gene count by at most 1.5x",
+        "n_centers": 8,
+        "centers": [
+          {
+            "center": "WAKE",
+            "assays": [
+              "WAKE-CLINICAL-T7",
+              "WAKE-CLINICAL-DX1"
+            ],
+            "gene_counts": [
+              261.0,
+              313
+            ],
+            "median_ratio": 2.2,
+            "retired_cut_disagreement_pp": 0.0,
+            "mann_whitney_p_value_log10": -12.3114
+          },
+          {
+            "center": "UCSF",
+            "assays": [
+              "UCSF-IDTV5-TO",
+              "UCSF-IDTV5-TN"
+            ],
+            "gene_counts": [
+              531.0,
+              531.0
+            ],
+            "median_ratio": 1.7,
+            "retired_cut_disagreement_pp": -5.06,
+            "mann_whitney_p_value_log10": -7.7069
+          },
+          {
+            "center": "COLU",
+            "assays": [
+              "COLU-CSTP-V1",
+              "COLU-CSTP-V2"
+            ],
+            "gene_counts": [
+              45.0,
+              48.0
+            ],
+            "median_ratio": 1.67,
+            "retired_cut_disagreement_pp": 0.0,
+            "mann_whitney_p_value_log10": -26.5469
+          },
+          {
+            "center": "MDA",
+            "assays": [
+              "MDA-46-V1",
+              "MDA-50-V1"
+            ],
+            "gene_counts": [
+              46.0,
+              50.0
+            ],
+            "median_ratio": 1.62,
+            "retired_cut_disagreement_pp": 0.0,
+            "mann_whitney_p_value_log10": -13.5269
+          },
+          {
+            "center": "DFCI",
+            "assays": [
+              "DFCI-ONCOPANEL-2",
+              "DFCI-ONCOPANEL-3.1"
+            ],
+            "gene_counts": [
+              300,
+              447.0
+            ],
+            "median_ratio": 1.54,
+            "retired_cut_disagreement_pp": 3.45,
+            "mann_whitney_p_value_log10": -79.4451
+          },
+          {
+            "center": "DUKE",
+            "assays": [
+              "DUKE-F1-DX1",
+              "DUKE-F1-T7"
+            ],
+            "gene_counts": [
+              324.0,
+              322
+            ],
+            "median_ratio": 1.39,
+            "retired_cut_disagreement_pp": -0.3,
+            "mann_whitney_p_value_log10": -9.6485
+          },
+          {
+            "center": "MSK",
+            "assays": [
+              "MSK-IMPACT410",
+              "MSK-IMPACT505"
+            ],
+            "gene_counts": [
+              410,
+              505
+            ],
+            "median_ratio": 1.19,
+            "retired_cut_disagreement_pp": -4.27,
+            "mann_whitney_p_value_log10": -0.8912
+          },
+          {
+            "center": "NKI",
+            "assays": [
+              "NKI-TSACP-MISEQ-NGS",
+              "NKI-CHPV2-SOCV2-NGS"
+            ],
+            "gene_counts": [
+              48.0,
+              52
+            ],
+            "median_ratio": 1.04,
+            "retired_cut_disagreement_pp": 0.0,
+            "mann_whitney_p_value_log10": -9.7019
+          }
+        ],
+        "max_median_ratio_among_similar_panels": 2.2
+      },
+      "equal_panel_size_pairs": [
+        {
+          "center": "UCSF",
+          "assays": [
+            "UCSF-IDTV5-TO",
+            "UCSF-IDTV5-TN"
+          ],
+          "panel_genes": 531.0,
+          "median_ratio": 1.7,
+          "high_median_mut_per_mb": 5.597,
+          "low_median_mut_per_mb": 3.2923,
+          "mann_whitney_p_value_log10": -7.7069,
+          "note": "Same panel, same centre, different median. Panel size is excluded by construction, so a second scale error is present in this corpus on top of the denominator effect. Where the assay names differ only by a tumour-only versus tumour-normal suffix, unsubtracted germline variants are the documented mechanism, and it inflates the tumour-only arm."
+        }
+      ],
+      "residual_note": "The fit is not tight and is not meant to be. Some centres carry an additional assay-specific offset on top of the panel-size effect, which is the point: the discrepancy is not one divisor."
+    }
+  },
+  "structurally_absent_measurements": {
+    "rationale": "Every statistic in this receipt conditions on value > 0. This block reports what that condition removes, so the filter cannot quietly delete an assay's behaviour from the analysis.",
+    "zero_is_not_missing": "A zero here is an emitted number, not an absent row: the assay asserts it sequenced the tumour and found no mutation. A fixed mut/Mb threshold reads that placeholder as a real TMB-low call.",
+    "n_assays_in_matrix": 88,
+    "n_assays_with_no_positive_value": 9,
+    "n_samples_in_assays_with_no_positive_value": 379,
+    "fraction_of_corpus_in_those_assays": 0.01572,
+    "assays_with_no_positive_value": [
+      {
+        "assay": "COLU-TSACP-V1",
+        "n_samples": 186,
+        "n_reporting_zero": 186,
+        "fraction_zero": 1.0,
+        "panel_genes": 49,
+        "centers": [
+          "COLU"
+        ]
+      },
+      {
+        "assay": "MDA-409-V1",
+        "n_samples": 73,
+        "n_reporting_zero": 73,
+        "fraction_zero": 1.0,
+        "panel_genes": 409,
+        "centers": [
+          "MDA"
+        ]
+      },
+      {
+        "assay": "PROV-TEMPUS-XT",
+        "n_samples": 30,
+        "n_reporting_zero": 30,
+        "fraction_zero": 1.0,
+        "panel_genes": 691,
+        "centers": [
+          "PROV"
+        ]
+      },
+      {
+        "assay": "UMIAMI-GD-360",
+        "n_samples": 23,
+        "n_reporting_zero": 23,
+        "fraction_zero": 1.0,
+        "panel_genes": 736,
+        "centers": [
+          "UMIAMI"
+        ]
+      },
+      {
+        "assay": "PROV-GUARDANT360-V1",
+        "n_samples": 22,
+        "n_reporting_zero": 22,
+        "fraction_zero": 1.0,
+        "panel_genes": 85,
+        "centers": [
+          "PROV"
+        ]
+      },
+      {
+        "assay": "PROV-GUARDANT360-CDX",
+        "n_samples": 16,
+        "n_reporting_zero": 16,
+        "fraction_zero": 1.0,
+        "panel_genes": 74,
+        "centers": [
+          "PROV"
+        ]
+      },
+      {
+        "assay": "UHN-50-V2",
+        "n_samples": 15,
+        "n_reporting_zero": 15,
+        "fraction_zero": 1.0,
+        "panel_genes": 50,
+        "centers": [
+          "UHN"
+        ]
+      },
+      {
+        "assay": "UMIAMI-FD-F1CDX",
+        "n_samples": 13,
+        "n_reporting_zero": 13,
+        "fraction_zero": 1.0,
+        "panel_genes": 324,
+        "centers": [
+          "UMIAMI"
+        ]
+      },
+      {
+        "assay": "PROV-GUARDANT360-V2",
+        "n_samples": 1,
+        "n_reporting_zero": 1,
+        "fraction_zero": 1.0,
+        "panel_genes": 745,
+        "centers": [
+          "PROV"
+        ]
+      }
+    ],
+    "why_the_assay_counts_differ": "Statistics restricted to positive values see 79 assays, not 88. Any permutation control for this receipt must therefore permute within the positive rows, so that the zero structure and the assay set survive the shuffle and only the value-to-assay assignment is destroyed.",
+    "plasma_named_assays_reporting_no_tmb": {
+      "rule": "An assay whose identifier names a plasma cfDNA platform, whose provenance columns both say tissue, and which reports no measurement at all, is not resolvable from this corpus. The builder labels these rows assay_provenance_unresolved rather than choosing whichever field is convenient.",
+      "n_plasma_named_assays": 3,
+      "n_with_provenance_conflict": 3,
+      "n_samples_with_provenance_conflict": 39,
+      "assays": [
+        {
+          "assay": "PROV-GUARDANT360-V1",
+          "n_samples": 22,
+          "n_positive": 0,
+          "panel_genes": 85,
+          "centers": [
+            "PROV"
+          ],
+          "IS_GUARDANT_PTMB_values": [
+            "False"
+          ],
+          "TMB_ASSAY_TYPE_values": [
+            "tissue_panel_TMB"
+          ],
+          "name_declares_plasma": true,
+          "flag_declares_plasma": false,
+          "assay_type_declares_plasma": false
+        },
+        {
+          "assay": "PROV-GUARDANT360-CDX",
+          "n_samples": 16,
+          "n_positive": 0,
+          "panel_genes": 74,
+          "centers": [
+            "PROV"
+          ],
+          "IS_GUARDANT_PTMB_values": [
+            "False"
+          ],
+          "TMB_ASSAY_TYPE_values": [
+            "tissue_panel_TMB"
+          ],
+          "name_declares_plasma": true,
+          "flag_declares_plasma": false,
+          "assay_type_declares_plasma": false
+        },
+        {
+          "assay": "PROV-GUARDANT360-V2",
+          "n_samples": 1,
+          "n_positive": 0,
+          "panel_genes": 745,
+          "centers": [
+            "PROV"
+          ],
+          "IS_GUARDANT_PTMB_values": [
+            "False"
+          ],
+          "TMB_ASSAY_TYPE_values": [
+            "tissue_panel_TMB"
+          ],
+          "name_declares_plasma": true,
+          "flag_declares_plasma": false,
+          "assay_type_declares_plasma": false
+        }
+      ]
+    },
+    "consequence": "These samples must not be pooled into any TMB-low stratum and must not be counted in a denominator for a TMB-high fraction. They carry no measurement to be low or high.",
+    "not_a_repair": "No imputation is offered. The correct handling is exclusion with the exclusion recorded, which is what this block is."
+  },
+  "physical_plausibility": {
+    "corpus_median_mut_per_mb": 7.1594,
+    "published_mss_crc_median_range": [
+      6.0,
+      8.0
+    ],
+    "corpus_median_inside_published_range": true,
+    "implausibility_threshold_mut_per_mb": 1000.0,
+    "n_samples_at_or_above_implausibility_threshold": 199,
+    "fraction_at_or_above_implausibility_threshold": 0.008254,
+    "max_mut_per_mb": 411764.7059,
+    "max_mutations_per_base": 0.411765,
+    "implausible_by_assay": {
+      "WAKE-CLINICAL-T7": 88,
+      "WAKE-CLINICAL-DX1": 69,
+      "WAKE-CLINICAL-DX2": 11,
+      "WAKE-CA-NGSQ3": 6,
+      "COLU-CSTP-V2": 5,
+      "WAKE-CLINICAL-AB1": 5,
+      "WAKE-CLINICAL-T5A": 4,
+      "WAKE-CLINICAL-CF3": 4,
+      "JHU-50GP": 3,
+      "COLU-CSTP-V1": 2,
+      "WAKE-CA-01": 1,
+      "WAKE-CLINICAL-D2": 1
+    },
+    "note": "The corpus median is inside the published MSS CRC range, so the aggregate is not broken. The tail is: the maximum implies a mutation at a large fraction of all sequenced bases, which no human tumour reaches. Both facts hold at once, which is exactly what a per-assay scale error looks like and is not what a uniformly corrupted column looks like."
+  },
+  "consequence_for_the_retired_proxy": "The deleted IMMUNOSCORE_IC_PROXY labelled a patient 'high' at tissue TMB >= 20.0 mut/Mb. Under the measurements above that label is assigned to essentially every patient on some assays and essentially no patient on others, including within a single institution.",
+  "admissible_uses": [
+    "within-assay ranking, where the denominator and the panel content are held fixed",
+    "descriptive reporting alongside SEQ_ASSAY_ID and number_of_genes"
+  ],
+  "inadmissible_uses": [
+    "any fixed mut/Mb threshold applied across assays",
+    "pooling assays into a single TMB-high fraction",
+    "deriving Immunoscore-IC, MSI, or any immune phenotype from this column",
+    "rescaling one assay onto another without a published bridging study"
+  ],
+  "not_a_repair": "Nothing here licenses a correction factor. The measured slope is steeper than the -1 a pure denominator effect predicts, so the discrepancy is not a single divisor and cannot be divided out."
+}

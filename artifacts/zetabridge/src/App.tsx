@@ -27,7 +27,7 @@ import {
   Sun,
   Moon,
   Dna,
-  Activity, Layers as LayersIcon,
+  Activity, Scale, Layers as LayersIcon,
 } from "lucide-react";
 import DashboardHome from "@/pages/dashboard-home";
 import CoPilot from "@/pages/copilot";
@@ -51,6 +51,7 @@ import QueryWorkbench from "@/pages/query-workbench";
 import Connectors from "@/pages/connectors";
 import Benchmarks from "@/pages/benchmarks";
 import EgaBritroc from "@/pages/ega-britroc";
+import PdsComparator from "@/pages/pds-comparator";
 import NotFound from "@/pages/not-found";
 
 function ZetaBridgeLogo({ collapsed }: { collapsed: boolean }) {
@@ -90,6 +91,7 @@ const navItems = [
   { path: "/live", label: "Live Extraction", icon: Radio },
   { path: "/ega", label: "EGA / BriTROC", icon: Dna },
   { path: "/survival", label: "Survival / Cox", icon: Activity },
+  { path: "/pds", label: "PDS Comparator", icon: Scale },
   { path: "/layers", label: "Layers", icon: LayersIcon },
   { path: "/datasets", label: "Datasets", icon: Database },
   { path: "/signals", label: "Signal Intel", icon: Radar },
@@ -203,6 +205,7 @@ function AppLayout() {
           <Route path="/connectors" component={Connectors} />
           <Route path="/benchmarks" component={Benchmarks} />
           <Route path="/ega" component={EgaBritroc} />
+          <Route path="/pds" component={PdsComparator} />
           <Route path="/survival" component={Survival} />
           <Route path="/layers" component={Layers} />
           <Route path="/datasets" component={Datasets} />

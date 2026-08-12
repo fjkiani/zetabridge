@@ -91,7 +91,7 @@ export default function Survival() {
 
   const hrs = result ? Object.entries(result.hazard_ratios) : [];
   const maxLogHR = hrs.length
-    ? Math.max(...hrs.map(([f]) => Math.abs(Math.log(result.hazard_ratios[f]))), 1)
+    ? Math.max(...hrs.map(([, hr]) => Math.abs(Math.log(hr))), 1)
     : 1;
 
   return (

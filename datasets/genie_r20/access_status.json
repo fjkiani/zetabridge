@@ -25,7 +25,7 @@
     "8D-04 soft-unblock",
     "real GuardantOMNI pTMB from GENIE (tissue panel TMB only)",
     "MSI from R20-public clinical tables (absent)",
-    "liver-met burden from crc_tmb_msi_matrix",
+    "liver-met burden from crc_tmb_matrix",
     "Immunoscore-IC from GENIE"
   ],
   "bridge_studies": [
@@ -65,7 +65,7 @@
   "on_disk_honest": {
     "bayesian_prior_enrichment_feed_v3_psm.json": "OK \u2014 IPTW n=236 + CO.26 published priors (NOT GENIE)",
     "patient_selection_enrichment_v1": "QUARANTINED poison CSV \u2014 do not use",
-    "crc_tmb_msi_matrix": "REBUILT from native GENIE R20-public tissue panel TMB (NOT Guardant pTMB; MSI null)",
+    "crc_tmb_matrix": "REBUILT from native GENIE R20-public tissue panel TMB (NOT Guardant pTMB; MSI null)",
     "crc_tmb_msi_matrix.cbioportal_bridge.QUARANTINE.*": "prior cBio bridge quarantined",
     "r20_public_raw": "7/7 critical files \u2014 see raw/r20_download_receipt.json",
     "qc_receipt": "crc_tmb_msi_qc_receipt.json"
@@ -94,8 +94,8 @@
   "r20_matrix": {
     "release": "20.0-public",
     "parent": "syn76285058",
-    "csv": "backend/data/features/genie_crc/crc_tmb_msi_matrix.csv",
-    "parquet": "backend/data/features/genie_crc/crc_tmb_msi_matrix.parquet",
+    "csv": "backend/data/features/genie_crc/crc_tmb_matrix.csv",
+    "parquet": "backend/data/features/genie_crc/crc_tmb_matrix.parquet",
     "qc": "backend/data/features/genie_crc/crc_tmb_msi_qc_receipt.json",
     "n_crc": 24109,
     "tmb_missing": 0,
@@ -103,5 +103,6 @@
     "sha256_csv": "61fed244a497a7ad0fe5be91f2879a8f04a6eaec0f57938f5082e8ef02fb95b6",
     "NOT_8D04_unblock": true
   },
-  "secrets_note": "SYNAPSE_AUTH_TOKEN / ~/.synapseConfig never committed. Token fields scrubbed."
+  "secrets_note": "SYNAPSE_AUTH_TOKEN / ~/.synapseConfig never committed. Token fields scrubbed.",
+  "audit_2026_08_hex_s1_rename": "AUDIT_2026-08_HEX S-1: renamed from crc_tmb_msi_matrix.* (MSI null in 24109/24109 rows); see datasets/genie_r20/MSI_ABSENT.md"
 }

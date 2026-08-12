@@ -19,7 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
-MATRIX = REPO / "datasets" / "genie_r20" / "crc_tmb_msi_matrix.parquet"
+MATRIX = REPO / "datasets" / "genie_r20" / "crc_tmb_matrix.parquet"
 OUT_FEED = REPO / "datasets" / "genie_r20" / "enrichment_model_v2_feed.json"
 OUT_RECEIPT = REPO / "datasets" / "genie_r20" / "ENRICHMENT_MODEL_V2_RECEIPT.md"
 LOCAL_MIRROR = REPO / "backend" / "data" / "features" / "genie_crc"
@@ -113,7 +113,7 @@ def main() -> int:
             "NOT Guardant plasma pTMB. Does NOT soft-unblock 8D-04."
         ),
         "source_matrix": {
-            "path": "datasets/genie_r20/crc_tmb_msi_matrix.parquet",
+            "path": "datasets/genie_r20/crc_tmb_matrix.parquet",
             "sha256": matrix_sha,
             "n_rows": int(len(df)),
             "n_patients": int(df["PATIENT_ID"].nunique()),

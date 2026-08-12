@@ -39,6 +39,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from config import cfg
+from services.synthetic_seed_guard import refuse_in_production
 from sqlalchemy import (
     Column, DateTime, Integer, String, Text, Boolean,
     create_engine, text as sa_text,
@@ -371,8 +372,20 @@ async def legacy_startup() -> None:
         SessionLocal = sessionmaker(bind=engine)
 
     Base.metadata.create_all(engine)
-    _seed_demo_data()
-    _seed_duckdb()
+    # Audit S-4: both of these fabricate data with `random.*` and write it into
+    # stores the API serves. Production never gets them. This is an explicit
+    # skip, not a swallowed exception: calling either one in production raises
+    # SyntheticSeedInProduction, and shipping either one WITHOUT the decorator
+    # fails at boot (services/synthetic_seed_guard.py).
+    if cfg.IS_PRODUCTION:
+        log.error(
+            "[S-4] ENV=%s: refusing to seed synthetic demo data "
+            "(_seed_demo_data, _seed_duckdb). Catalog and reporting.* start empty.",
+            cfg.ENV,
+        )
+    else:
+        _seed_demo_data()
+        _seed_duckdb()
 
     _register_tools()
     _orchestrator = create_orchestrator()
@@ -1209,8 +1222,14 @@ async def list_blobs(prefix: str = Query("")):
 # SEED DATA
 # ══════════════════════════════════════════════════════════════════════════════
 
+@refuse_in_production("legacy_catalog_demo")
 def _seed_demo_data():
-    """Seed the catalog and lineage with demo data so the platform is usable immediately."""
+    """Seed the catalog and lineage with demo data so the platform is usable immediately.
+
+    SYNTHETIC. Not named in AUDIT_2026-08_HEX.md, but the same defect class as
+    S-4: it writes fictional catalogs (`lakehouse_iceberg`, `s3://zetabridge/raw/*`)
+    into the SQL catalog store that /api/catalog serves as real lineage.
+    """
     db = SessionLocal()
     try:
         if db.query(CatalogEntry).count() > 0:
@@ -1373,8 +1392,15 @@ def _seed_demo_data():
         db.close()
 
 
+@refuse_in_production("legacy_reporting_duckdb")
 def _seed_duckdb():
-    """Seed DuckDB with actual queryable data for demo purposes."""
+    """Seed DuckDB with demo `reporting.*` tables.
+
+    SYNTHETIC. Audit S-4: revenue/customers are fabricated with
+    `random.randint`/`random.choice`/`random.uniform`. `@refuse_in_production`
+    makes calling it under ENV=production a hard failure; removing that
+    decorator makes BOOT a hard failure (services/synthetic_seed_guard.py).
+    """
     import random
     duck = get_duckdb()
     try:

@@ -133,8 +133,101 @@ async def signals_agent(req: AgentRequest):
             "benchmark": result.benchmark, **result.output}
 
 
+# ── PDS → BreAK external-control surface ──────────────────────────────────────
+# Implements docs/PDS_BREAK_INTEGRATION_SPEC.md section 4. Read-only.
+#
+# ROUTE ORDER IS LOAD-BEARING. `/{slug:path}` below is a greedy catch-all and
+# FastAPI resolves in registration order, so every /pds/* route MUST be declared
+# above it. Declared below, "/pds/strata" would be swallowed and served as a
+# signal slug — a 404 for a route that exists, which is the single most likely way
+# for this whole surface to appear "unwired" while the code is present and correct.
+# backend/routers/test_audit_remediation.py asserts the ordering directly against
+# router.routes rather than trusting this comment.
+#
+# These handlers hold no logic. Payload assembly, the mandatory section 3.2 flags
+# and every refusal live in backend/pds_break/service.py so there is exactly one
+# place that constructs them and exactly one place a test has to check.
+
+
+def _pds_service():
+    from pds_break import service as pds_service
+
+    return pds_service
+
+
+@router.get("/pds/strata", dependencies=[Depends(require_api_key)])
+async def pds_strata():
+    """All pds_break.stratum rows, including may_be_cited_as_a_benchmark."""
+    try:
+        return _pds_service().list_strata()
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
+@router.get("/pds/contamination_band", dependencies=[Depends(require_api_key)])
+async def pds_contamination_band():
+    """The section 3.3 row verbatim, plus the per-stratum band-vs-sampling ratios."""
+    try:
+        return _pds_service().contamination_band()
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
+@router.get("/pds/nulls", dependencies=[Depends(require_api_key)])
+async def pds_nulls():
+    """The receipted nulls: MSI, iRECIST/irRC, DTH. Each with its search denominator."""
+    try:
+        return _pds_service().receipted_nulls()
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
+@router.get("/pds/policy", dependencies=[Depends(require_api_key)])
+async def pds_policy():
+    """Section 7's forbidden operations and section 2's retired labels, machine-readable."""
+    try:
+        return _pds_service().policy()
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
+@router.get("/pds/strata/{stratum_id}", dependencies=[Depends(require_api_key)])
+async def pds_stratum(stratum_id: str):
+    """One row + filter_chain + verbatim column labels.
+
+    A stratum with ``may_be_cited_as_a_benchmark = false`` returns **200 with the row
+    and a ``refusal`` block**, never a 404. A 404 tells the consumer the number is
+    somewhere else and invites them to recompute it from raw data, which is exactly
+    the failure mode the withdrawal was meant to prevent. 404 is reserved for a
+    stratum id that does not exist.
+    """
+    svc = _pds_service()
+    try:
+        return svc.get_stratum(stratum_id)
+    except svc.StratumNotFound:
+        raise HTTPException(status_code=404, detail=f"Unknown stratum: {stratum_id}")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
+@router.get("/pds/strata/{stratum_id}/band", dependencies=[Depends(require_api_key)])
+async def pds_stratum_band(stratum_id: str):
+    """Sampling CI, band width, the ratio between them, and both bias directions."""
+    svc = _pds_service()
+    try:
+        return svc.get_stratum_band(stratum_id)
+    except svc.StratumNotFound:
+        raise HTTPException(status_code=404, detail=f"Unknown stratum: {stratum_id}")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
 # NOTE: /{slug:path} MUST be declared last so it does not shadow the static
-# routes above (e.g. /overview, /top, /bridges, /gaps, /agent).
+# routes above (e.g. /overview, /top, /bridges, /gaps, /agent, /pds/*).
 @router.get("/{slug:path}", dependencies=[Depends(require_api_key)])
 async def signals_detail(slug: str):
     detail = _get_service().signal_detail(slug)
