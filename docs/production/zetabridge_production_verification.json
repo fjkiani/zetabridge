@@ -1,0 +1,163 @@
+{
+  "checked_at_utc": "2026-08-12T23:34:48Z",
+  "target_commit": "d6fd2331a924a95d709866646934b0ad0313ab21",
+  "github_origin_main": "d6fd2331a924a95d709866646934b0ad0313ab21",
+  "backend": {
+    "service_id": "srv-d9ls3le417fc73dgrsag",
+    "url": "https://zetabridge-api-v2.onrender.com",
+    "latest_deploy": {
+      "id": "dep-d9ug4im417fc7383kqsg",
+      "status": "live",
+      "commit": "d6fd2331a924a95d709866646934b0ad0313ab21",
+      "created_at": "2026-08-12T23:31:22.302245Z",
+      "finished_at": "2026-08-12T23:34:01.107157Z"
+    },
+    "recent_deploys": [
+      {
+        "id": "dep-d9ug4im417fc7383kqsg",
+        "status": "live",
+        "commit": "d6fd2331a924a95d709866646934b0ad0313ab21",
+        "created_at": "2026-08-12T23:31:22.302245Z",
+        "finished_at": "2026-08-12T23:34:01.107157Z"
+      },
+      {
+        "id": "dep-d9ug1e3ncjis73882pl0",
+        "status": "deactivated",
+        "commit": "d6fd2331a924a95d709866646934b0ad0313ab21",
+        "created_at": "2026-08-12T23:24:40.0936Z",
+        "finished_at": "2026-08-12T23:27:23.213319Z"
+      },
+      {
+        "id": "dep-d9ufu3navr4c73c9q780",
+        "status": "update_failed",
+        "commit": "d6fd2331a924a95d709866646934b0ad0313ab21",
+        "created_at": "2026-08-12T23:17:34.793495Z",
+        "finished_at": "2026-08-12T23:20:20.382694Z"
+      }
+    ],
+    "seed_configuration": {
+      "CRC_IPD_SEED_ON_BOOT": "0",
+      "aligned_with_render_blueprint": true
+    },
+    "health": {
+      "status": 200,
+      "elapsed_seconds": 0.125,
+      "payload": {
+        "status": "ok",
+        "env": "production",
+        "crc_ipd_seed": {
+          "crc_ipd_seed": "skipped",
+          "reason": "CRC_IPD_SEED_ON_BOOT!=1"
+        },
+        "synthetic_seed_guard": {
+          "audit_finding": "S-4",
+          "env": "production",
+          "is_production": true,
+          "registered": 3,
+          "unguarded": [],
+          "shipping_in_package": [
+            "biotech_tcga_demo",
+            "legacy_reporting_duckdb",
+            "legacy_catalog_demo"
+          ],
+          "status": "ok"
+        },
+        "live_store_invariant": "enforced"
+      }
+    },
+    "openapi": {
+      "status": 200,
+      "elapsed_seconds": 0.316,
+      "path_count": 89,
+      "explicit_pds_paths": [
+        "/api/signals/pds/contamination_band",
+        "/api/signals/pds/nulls",
+        "/api/signals/pds/policy",
+        "/api/signals/pds/strata",
+        "/api/signals/pds/strata/{stratum_id}",
+        "/api/signals/pds/strata/{stratum_id}/band"
+      ]
+    },
+    "pds_strata_unauthenticated": {
+      "status": 401,
+      "elapsed_seconds": 0.107
+    },
+    "pds_strata_authenticated": {
+      "status": 200,
+      "elapsed_seconds": 10.594,
+      "count": 5,
+      "strata_rows": 5,
+      "citability_is_mandatory": "every row declares may_be_cited_as_a_benchmark; the registry refuses to build if any row leaves it null"
+    },
+    "environment": {
+      "ENV": "production",
+      "USE_LEGACY_STORE": "1",
+      "CRC_IPD_SEED_ON_BOOT": "0",
+      "aligned_with_audited_blueprint": true
+    },
+    "secondary_production_mode_audit": {
+      "production_guard_active": true,
+      "unguarded_synthetic_seeders": [],
+      "guard_status": "ok",
+      "live_store_invariant": "enforced",
+      "retired_crc_seed_disabled": true
+    }
+  },
+  "ui": {
+    "service_id": "srv-d9l2df2jobas738hvf8g",
+    "url": "https://zetabridge-ui-aqvr.onrender.com",
+    "latest_deploy": {
+      "id": "dep-d9ug3537uimc73a3febg",
+      "status": "live",
+      "commit": "d6fd2331a924a95d709866646934b0ad0313ab21",
+      "created_at": "2026-08-12T23:28:20.188231Z",
+      "finished_at": "2026-08-12T23:28:53.115078Z"
+    },
+    "recent_deploys": [
+      {
+        "id": "dep-d9ug3537uimc73a3febg",
+        "status": "live",
+        "commit": "d6fd2331a924a95d709866646934b0ad0313ab21",
+        "created_at": "2026-08-12T23:28:20.188231Z",
+        "finished_at": "2026-08-12T23:28:53.115078Z"
+      },
+      {
+        "id": "dep-d9mca2tg1s2s73ca8vog",
+        "status": "deactivated",
+        "commit": "97c2678322c040bf798cc2941bfea2e1cf6a81b5",
+        "created_at": "2026-07-31T15:53:47.559546Z",
+        "finished_at": "2026-07-31T15:54:12.279269Z"
+      },
+      {
+        "id": "dep-d9m9d0v10e5c73f0270g",
+        "status": "deactivated",
+        "commit": "e334164e338ab74484e4c84921478750991e75c1",
+        "created_at": "2026-07-31T12:35:15.095886Z",
+        "finished_at": "2026-07-31T12:35:43.890843Z"
+      }
+    ],
+    "vite_api_base": "https://zetabridge-api-v2.onrender.com",
+    "root": {
+      "status": 200,
+      "elapsed_seconds": 0.035,
+      "content_type": "text/html; charset=utf-8",
+      "bytes_sampled": 740
+    },
+    "hash_pds_route": {
+      "url_suffix": "/#/pds",
+      "status": 200,
+      "elapsed_seconds": 0.03,
+      "content_type": "text/html; charset=utf-8"
+    },
+    "javascript_asset": {
+      "path": "/assets/index-Dk00S3s-.js",
+      "status": 200,
+      "elapsed_seconds": 0.035,
+      "content_type": "application/javascript",
+      "bytes_sampled": 1059557,
+      "contains_pds_label": true,
+      "contains_pds_api_route": true,
+      "contains_pds_hash_route": true
+    }
+  }
+}
